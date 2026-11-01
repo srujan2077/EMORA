@@ -1,0 +1,38 @@
+{
+  "backend_command": ".venv\\Scripts\\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8001",
+  "backend_started": true,
+  "health_request": {
+    "url": "http://127.0.0.1:8001/health",
+    "status_code": 200,
+    "status": "ok",
+    "active_model": "Mark 3",
+    "version": "Mark 3",
+    "mark3_loaded": true,
+    "mark2_loaded": true,
+    "model_loaded": true,
+    "dataset_loaded": false,
+    "device": "cuda"
+  },
+  "invalid_mark3_request": {
+    "command": "curl.exe -sS -X POST -F \"text=hello\" http://127.0.0.1:8001/predict/mark3/raw",
+    "status_code": 422,
+    "response": {
+      "detail": "Video is required for Mark 3 raw multimodal inference."
+    }
+  },
+  "frontend_build": {
+    "command": "Set-Location frontend; npm run build",
+    "exit_code": 0
+  },
+  "focused_python_tests": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_mark3_api.py tests\\test_mark3_inference.py tests\\test_mark3_raw_inference.py tests\\test_startup_and_health.py -q",
+    "exit_code": 0,
+    "passed": 26,
+    "warnings": 5
+  },
+  "full_raw_media_demo": {
+    "executed": false,
+    "reason": "No permitted local sample video/audio pair was available for a real upload request."
+  },
+  "test_split_accessed": false
+}

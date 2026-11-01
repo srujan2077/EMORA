@@ -32,8 +32,8 @@ graph TD
         Avg["Averaged Probabilities"]
     end
 
-    subgraph Decision ["Calibrated Decision Logic"]
-        Thresh["Validation-Calibrated Thresholds"]
+    subgraph Decision ["Fixed Decision Logic"]
+        Thresh["Fixed 0.5 Thresholds"]
         Output["Multi-Label Emotion Predictions"]
     end
 
@@ -96,7 +96,7 @@ Mark 3 models temporal emotional dynamics across multi-utterance conversation se
 
 ---
 
-## 4. Frozen Ensemble & Calibrated Thresholds
+## 4. Frozen Ensemble & Fixed Decision Policy
 
 The model ensemble consists of 5 deterministic checkpoints trained across distinct random seeds:
 
@@ -108,17 +108,21 @@ The model ensemble consists of 5 deterministic checkpoints trained across distin
 | **789** | `checkpoints/mark3_step3/multiseed_20261027/seed_789/split_at_gap/best.pt` | 6 | 0.4485 |
 | **2026** | `checkpoints/mark3_step3/multiseed_20261027/seed_2026/split_at_gap/best.pt` | 3 | 0.4616 |
 
-### Frozen Validation-Calibrated Decision Thresholds
-Read directly from `reports/mark3_step3_final_20261027_151500.json`:
+### Fixed Production Decision Thresholds
 
-| Emotion | Calibrated Threshold | Interpretation |
+Mark 3 serving uses the explicit fixed `0.5` policy for every emotion. The
+inference loader rejects a report whose production thresholds are not all
+`0.5`. Historical validation-calibrated thresholds may remain in archived
+reports, but they are not the serving policy.
+
+| Emotion | Serving Threshold | Interpretation |
 |---|:---:|---|
-| **Happy** | `0.3200` | High-recall positive affect trigger |
-| **Sad** | `0.4300` | Calibrated melancholic detector |
-| **Anger** | `0.4300` | Hostile prosody detector |
-| **Surprise** | `0.4100` | Low-support calibrated detector |
-| **Disgust** | `0.5200` | High-precision revulsion trigger |
-| **Fear** | `0.4300` | Low-support distress detector |
+| **Happy** | `0.5000` | Fixed validation policy |
+| **Sad** | `0.5000` | Fixed validation policy |
+| **Anger** | `0.5000` | Fixed validation policy |
+| **Surprise** | `0.5000` | Fixed validation policy |
+| **Disgust** | `0.5000` | Fixed validation policy |
+| **Fear** | `0.5000` | Fixed validation policy |
 
 ---
 
@@ -186,12 +190,12 @@ The FastAPI server (`api/main.py`) exposes Mark 3 inference:
     "video": true
   },
   "emotions": {
-    "happy": {"probability": 0.8123, "threshold": 0.3200, "detected": true},
-    "sad": {"probability": 0.0412, "threshold": 0.4300, "detected": false},
-    "anger": {"probability": 0.0521, "threshold": 0.4300, "detected": false},
-    "surprise": {"probability": 0.1254, "threshold": 0.4100, "detected": false},
-    "disgust": {"probability": 0.0102, "threshold": 0.5200, "detected": false},
-    "fear": {"probability": 0.0189, "threshold": 0.4300, "detected": false}
+    "happy": {"probability": 0.8123, "threshold": 0.5, "detected": true},
+    "sad": {"probability": 0.0412, "threshold": 0.5, "detected": false},
+    "anger": {"probability": 0.0521, "threshold": 0.5, "detected": false},
+    "surprise": {"probability": 0.1254, "threshold": 0.5, "detected": false},
+    "disgust": {"probability": 0.0102, "threshold": 0.5, "detected": false},
+    "fear": {"probability": 0.0189, "threshold": 0.5, "detected": false}
   },
   "dominant_emotion": "happy",
   "predicted_emotions": ["happy"],

@@ -1,0 +1,1714 @@
+{
+  "report_kind": "EMORA Mark 3 Phase 1 validation-only threshold calibration",
+  "status": "completed_without_test_data",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\SRUJAN\\multimodal_ai\\.venv\\Scripts\\python.exe",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3",
+    "cuda": true,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "data": {
+    "split": "validation",
+    "path": "C:\\SRUJAN\\multimodal_ai\\data\\processed\\mark3_temporal\\val_windows.pt",
+    "windows": 973,
+    "videos": 171,
+    "emotion_order": [
+      "happy",
+      "sad",
+      "anger",
+      "surprise",
+      "disgust",
+      "fear"
+    ],
+    "test_loaded": false,
+    "test_labels_used": false
+  },
+  "checkpoints": {
+    "candidate": "split_at_gap",
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "config": {
+      "input_dim": 768,
+      "hidden_dim": 256,
+      "num_heads": 8,
+      "num_layers": 2,
+      "num_emotions": 6,
+      "max_sequence_length": 8,
+      "dropout": 0.15
+    },
+    "members": [
+      {
+        "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_42\\split_at_gap\\best.pt",
+        "seed": 42,
+        "candidate": "split_at_gap",
+        "epoch": 6,
+        "val_macro_f1_at_0_5": 0.43942699200977614,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true
+      },
+      {
+        "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_123\\split_at_gap\\best.pt",
+        "seed": 123,
+        "candidate": "split_at_gap",
+        "epoch": 10,
+        "val_macro_f1_at_0_5": 0.45494914005862414,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true
+      },
+      {
+        "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_456\\split_at_gap\\best.pt",
+        "seed": 456,
+        "candidate": "split_at_gap",
+        "epoch": 4,
+        "val_macro_f1_at_0_5": 0.45085320131606393,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true
+      },
+      {
+        "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_789\\split_at_gap\\best.pt",
+        "seed": 789,
+        "candidate": "split_at_gap",
+        "epoch": 6,
+        "val_macro_f1_at_0_5": 0.4484963878578873,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true
+      },
+      {
+        "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_2026\\split_at_gap\\best.pt",
+        "seed": 2026,
+        "candidate": "split_at_gap",
+        "epoch": 3,
+        "val_macro_f1_at_0_5": 0.4616117876404883,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true
+      }
+    ],
+    "hashes": [
+      {
+        "path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_42\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "0353b34d20ce191f73ad9519f3b6be48ab30b93c6568bbdc9909efd1f46eab35"
+      },
+      {
+        "path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_123\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "6c889a963de149d49e67432d5b29ead038a93f5435b0382f44af8b5cecc1c572"
+      },
+      {
+        "path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_456\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "6e8a224ffa38e80c26ebb10b2f0db7f30b7672ad21245b8c8cc98d1342bb4b49"
+      },
+      {
+        "path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_789\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "cca592daf2626581dd8d77bf021bb02f4f091de58eee48a8245688614d0256e9"
+      },
+      {
+        "path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_2026\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "0a934a6a3f5728d055da5197d8184e94bf214033b55116a65e58a2272ab6d93b"
+      }
+    ]
+  },
+  "method": {
+    "preprocessing": "Existing CandidateDataset split_at_gap transform and collate_windows.",
+    "ensemble": "Existing arithmetic mean of five per-member sigmoid probabilities.",
+    "fixed_policy": "All six thresholds = 0.5.",
+    "grid": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "calibrated_policy": "Independent per-emotion F1 maximization on validation only; tie-break nearest 0.5 then lower threshold.",
+    "grouped_stability": "Five video-grouped folds over validation predictions; sorted video IDs assigned round-robin; stability diagnostic only."
+  },
+  "results": {
+    "fixed_0_5": {
+      "thresholds": {
+        "happy": 0.5,
+        "sad": 0.5,
+        "anger": 0.5,
+        "surprise": 0.5,
+        "disgust": 0.5,
+        "fear": 0.5
+      },
+      "macro_f1": 0.4629447664067934,
+      "micro_f1": 0.5219874357509994,
+      "subset_accuracy": 0.21788283658787255,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.7309160305343512,
+          "recall": 0.7158878504672898,
+          "f1": 0.7233238904627006,
+          "support": 535,
+          "ground_truth_prevalence": 0.5498458376156218,
+          "predicted_prevalence": 0.538540596094553,
+          "predicted_positive_count": 524
+        },
+        "sad": {
+          "precision": 0.36519607843137253,
+          "recall": 0.6313559322033898,
+          "f1": 0.46273291925465837,
+          "support": 236,
+          "ground_truth_prevalence": 0.24254881808838644,
+          "predicted_prevalence": 0.4193216855087359,
+          "predicted_positive_count": 408
+        },
+        "anger": {
+          "precision": 0.42933333333333334,
+          "recall": 0.6736401673640168,
+          "f1": 0.5244299674267101,
+          "support": 239,
+          "ground_truth_prevalence": 0.24563206577595068,
+          "predicted_prevalence": 0.3854059609455293,
+          "predicted_positive_count": 375
+        },
+        "surprise": {
+          "precision": 0.2217391304347826,
+          "recall": 0.4473684210526316,
+          "f1": 0.29651162790697677,
+          "support": 114,
+          "ground_truth_prevalence": 0.1171634121274409,
+          "predicted_prevalence": 0.23638232271325796,
+          "predicted_positive_count": 230
+        },
+        "disgust": {
+          "precision": 0.4197952218430034,
+          "recall": 0.634020618556701,
+          "f1": 0.5051334702258727,
+          "support": 194,
+          "ground_truth_prevalence": 0.19938335046248715,
+          "predicted_prevalence": 0.3011305241521069,
+          "predicted_positive_count": 293
+        },
+        "fear": {
+          "precision": 0.1843137254901961,
+          "recall": 0.47474747474747475,
+          "f1": 0.2655367231638418,
+          "support": 99,
+          "ground_truth_prevalence": 0.10174717368961973,
+          "predicted_prevalence": 0.2620760534429599,
+          "predicted_positive_count": 255
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 297,
+          "false_positive": 141,
+          "false_negative": 152,
+          "true_positive": 383
+        },
+        "sad": {
+          "true_negative": 478,
+          "false_positive": 259,
+          "false_negative": 87,
+          "true_positive": 149
+        },
+        "anger": {
+          "true_negative": 520,
+          "false_positive": 214,
+          "false_negative": 78,
+          "true_positive": 161
+        },
+        "surprise": {
+          "true_negative": 680,
+          "false_positive": 179,
+          "false_negative": 63,
+          "true_positive": 51
+        },
+        "disgust": {
+          "true_negative": 609,
+          "false_positive": 170,
+          "false_negative": 71,
+          "true_positive": 123
+        },
+        "fear": {
+          "true_negative": 666,
+          "false_positive": 208,
+          "false_negative": 52,
+          "true_positive": 47
+        }
+      }
+    },
+    "calibrated": {
+      "thresholds": {
+        "happy": 0.3499999940395355,
+        "sad": 0.5,
+        "anger": 0.44999998807907104,
+        "surprise": 0.4000000059604645,
+        "disgust": 0.550000011920929,
+        "fear": 0.44999998807907104
+      },
+      "macro_f1": 0.4735613252849163,
+      "micro_f1": 0.5302951838425686,
+      "subset_accuracy": 0.19013360739979446,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.6588921282798834,
+          "recall": 0.8448598130841122,
+          "f1": 0.7403767403767404,
+          "support": 535,
+          "ground_truth_prevalence": 0.5498458376156218,
+          "predicted_prevalence": 0.7050359712230215,
+          "predicted_positive_count": 686
+        },
+        "sad": {
+          "precision": 0.36519607843137253,
+          "recall": 0.6313559322033898,
+          "f1": 0.46273291925465837,
+          "support": 236,
+          "ground_truth_prevalence": 0.24254881808838644,
+          "predicted_prevalence": 0.4193216855087359,
+          "predicted_positive_count": 408
+        },
+        "anger": {
+          "precision": 0.41232227488151657,
+          "recall": 0.7280334728033473,
+          "f1": 0.5264750378214826,
+          "support": 239,
+          "ground_truth_prevalence": 0.24563206577595068,
+          "predicted_prevalence": 0.43371017471736895,
+          "predicted_positive_count": 422
+        },
+        "surprise": {
+          "precision": 0.20652173913043478,
+          "recall": 0.6666666666666666,
+          "f1": 0.3153526970954357,
+          "support": 114,
+          "ground_truth_prevalence": 0.1171634121274409,
+          "predicted_prevalence": 0.37821171634121276,
+          "predicted_positive_count": 368
+        },
+        "disgust": {
+          "precision": 0.44787644787644787,
+          "recall": 0.5979381443298969,
+          "f1": 0.5121412803532008,
+          "support": 194,
+          "ground_truth_prevalence": 0.19938335046248715,
+          "predicted_prevalence": 0.26618705035971224,
+          "predicted_positive_count": 259
+        },
+        "fear": {
+          "precision": 0.18874172185430463,
+          "recall": 0.5757575757575758,
+          "f1": 0.28428927680798005,
+          "support": 99,
+          "ground_truth_prevalence": 0.10174717368961973,
+          "predicted_prevalence": 0.3103802672147996,
+          "predicted_positive_count": 302
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 204,
+          "false_positive": 234,
+          "false_negative": 83,
+          "true_positive": 452
+        },
+        "sad": {
+          "true_negative": 478,
+          "false_positive": 259,
+          "false_negative": 87,
+          "true_positive": 149
+        },
+        "anger": {
+          "true_negative": 486,
+          "false_positive": 248,
+          "false_negative": 65,
+          "true_positive": 174
+        },
+        "surprise": {
+          "true_negative": 567,
+          "false_positive": 292,
+          "false_negative": 38,
+          "true_positive": 76
+        },
+        "disgust": {
+          "true_negative": 636,
+          "false_positive": 143,
+          "false_negative": 78,
+          "true_positive": 116
+        },
+        "fear": {
+          "true_negative": 629,
+          "false_positive": 245,
+          "false_negative": 42,
+          "true_positive": 57
+        }
+      }
+    },
+    "threshold_sweep": {
+      "happy": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.7095046854082999,
+          0.7178082191780822,
+          0.7297491039426524,
+          0.736998514115899,
+          0.7351097178683386,
+          0.7403767403767404,
+          0.735144312393888,
+          0.7345844504021448,
+          0.7233238904627006,
+          0.6949654491609082,
+          0.6756476683937824,
+          0.6501079913606912,
+          0.6245772266065389,
+          0.5744934445768772,
+          0.5245901639344263,
+          0.45170068027210886,
+          0.3221884498480243
+        ],
+        "selected_threshold": 0.35,
+        "selected_f1": 0.7403767403767404,
+        "neighbor_f1": {
+          "lower": 0.7351097178683386,
+          "selected": 0.7403767403767404,
+          "upper": 0.735144312393888
+        }
+      },
+      "sad": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.3942712721145746,
+          0.4067495559502664,
+          0.42330097087378643,
+          0.43137254901960786,
+          0.44048943270300334,
+          0.4433849821215733,
+          0.4579560155239327,
+          0.4550561797752809,
+          0.46273291925465837,
+          0.44405594405594406,
+          0.41188118811881186,
+          0.39823008849557523,
+          0.3392405063291139,
+          0.29080118694362017,
+          0.2214765100671141,
+          0.09961685823754789,
+          0.01680672268907563
+        ],
+        "selected_threshold": 0.5,
+        "selected_f1": 0.46273291925465837,
+        "neighbor_f1": {
+          "lower": 0.4550561797752809,
+          "selected": 0.46273291925465837,
+          "upper": 0.44405594405594406
+        }
+      },
+      "anger": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.4448705656759348,
+          0.46435845213849286,
+          0.48366013071895425,
+          0.4982618771726535,
+          0.4993788819875776,
+          0.5179282868525896,
+          0.5263157894736842,
+          0.5264750378214826,
+          0.5244299674267101,
+          0.5098039215686274,
+          0.5153846153846153,
+          0.4767932489451477,
+          0.43946188340807174,
+          0.36363636363636365,
+          0.27246376811594203,
+          0.16487455197132617,
+          0.040983606557377046
+        ],
+        "selected_threshold": 0.45,
+        "selected_f1": 0.5264750378214826,
+        "neighbor_f1": {
+          "lower": 0.5263157894736842,
+          "selected": 0.5264750378214826,
+          "upper": 0.5244299674267101
+        }
+      },
+      "surprise": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.21734985700667303,
+          0.22988505747126436,
+          0.24499411071849234,
+          0.2509907529722589,
+          0.2723146747352496,
+          0.27768014059753954,
+          0.3153526970954357,
+          0.293398533007335,
+          0.29651162790697677,
+          0.2926829268292683,
+          0.2907488986784141,
+          0.2430939226519337,
+          0.18421052631578946,
+          0.10294117647058823,
+          0.109375,
+          0.01694915254237288,
+          0.017391304347826087
+        ],
+        "selected_threshold": 0.4,
+        "selected_f1": 0.3153526970954357,
+        "neighbor_f1": {
+          "lower": 0.27768014059753954,
+          "selected": 0.3153526970954357,
+          "upper": 0.293398533007335
+        }
+      },
+      "disgust": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.4309133489461358,
+          0.4582278481012658,
+          0.48055555555555557,
+          0.49258160237388726,
+          0.4952681388012618,
+          0.4957841483979764,
+          0.4936936936936937,
+          0.5037878787878788,
+          0.5051334702258727,
+          0.5121412803532008,
+          0.5047169811320755,
+          0.4881889763779528,
+          0.45892351274787535,
+          0.4161490683229814,
+          0.3344947735191638,
+          0.27309236947791166,
+          0.04
+        ],
+        "selected_threshold": 0.55,
+        "selected_f1": 0.5121412803532008,
+        "neighbor_f1": {
+          "lower": 0.5051334702258727,
+          "selected": 0.5121412803532008,
+          "upper": 0.5047169811320755
+        }
+      },
+      "fear": {
+        "thresholds": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "f1": [
+          0.2388451443569554,
+          0.24926686217008798,
+          0.25442834138486314,
+          0.26194690265486725,
+          0.26796116504854367,
+          0.2711864406779661,
+          0.2791762013729977,
+          0.28428927680798005,
+          0.2655367231638418,
+          0.24074074074074073,
+          0.22302158273381295,
+          0.208,
+          0.15668202764976957,
+          0.13114754098360656,
+          0.08917197452229299,
+          0.06201550387596899,
+          0.0
+        ],
+        "selected_threshold": 0.45,
+        "selected_f1": 0.28428927680798005,
+        "neighbor_f1": {
+          "lower": 0.2791762013729977,
+          "selected": 0.28428927680798005,
+          "upper": 0.2655367231638418
+        }
+      }
+    },
+    "threshold_sensitivity": {
+      "happy": [
+        {
+          "threshold": 0.25,
+          "emotion_f1": 0.736998514115899,
+          "overall_macro_f1": 0.4652238703489931
+        },
+        {
+          "threshold": 0.3,
+          "emotion_f1": 0.7351097178683386,
+          "overall_macro_f1": 0.4649090709743997
+        },
+        {
+          "threshold": 0.35,
+          "emotion_f1": 0.7403767403767404,
+          "overall_macro_f1": 0.4657869080591333
+        },
+        {
+          "threshold": 0.4,
+          "emotion_f1": 0.735144312393888,
+          "overall_macro_f1": 0.46491483672865797
+        },
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.7345844504021448,
+          "overall_macro_f1": 0.46482152639670077
+        }
+      ],
+      "sad": [
+        {
+          "threshold": 0.4,
+          "emotion_f1": 0.4579560155239327,
+          "overall_macro_f1": 0.4621486157850057
+        },
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.4550561797752809,
+          "overall_macro_f1": 0.4616653098268972
+        },
+        {
+          "threshold": 0.5,
+          "emotion_f1": 0.46273291925465837,
+          "overall_macro_f1": 0.4629447664067934
+        },
+        {
+          "threshold": 0.55,
+          "emotion_f1": 0.44405594405594406,
+          "overall_macro_f1": 0.4598319372070077
+        },
+        {
+          "threshold": 0.6,
+          "emotion_f1": 0.41188118811881186,
+          "overall_macro_f1": 0.45446947788415226
+        }
+      ],
+      "anger": [
+        {
+          "threshold": 0.35,
+          "emotion_f1": 0.5179282868525896,
+          "overall_macro_f1": 0.46186115297777325
+        },
+        {
+          "threshold": 0.4,
+          "emotion_f1": 0.5263157894736842,
+          "overall_macro_f1": 0.4632590700812891
+        },
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.5264750378214826,
+          "overall_macro_f1": 0.4632856114725888
+        },
+        {
+          "threshold": 0.5,
+          "emotion_f1": 0.5244299674267101,
+          "overall_macro_f1": 0.4629447664067934
+        },
+        {
+          "threshold": 0.55,
+          "emotion_f1": 0.5098039215686274,
+          "overall_macro_f1": 0.460507092097113
+        }
+      ],
+      "surprise": [
+        {
+          "threshold": 0.3,
+          "emotion_f1": 0.2723146747352496,
+          "overall_macro_f1": 0.45891194087817216
+        },
+        {
+          "threshold": 0.35,
+          "emotion_f1": 0.27768014059753954,
+          "overall_macro_f1": 0.4598061851885538
+        },
+        {
+          "threshold": 0.4,
+          "emotion_f1": 0.3153526970954357,
+          "overall_macro_f1": 0.4660849446048699
+        },
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.293398533007335,
+          "overall_macro_f1": 0.46242591725685306
+        },
+        {
+          "threshold": 0.5,
+          "emotion_f1": 0.29651162790697677,
+          "overall_macro_f1": 0.4629447664067934
+        }
+      ],
+      "disgust": [
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.5037878787878788,
+          "overall_macro_f1": 0.46272050116712776
+        },
+        {
+          "threshold": 0.5,
+          "emotion_f1": 0.5051334702258727,
+          "overall_macro_f1": 0.4629447664067934
+        },
+        {
+          "threshold": 0.55,
+          "emotion_f1": 0.5121412803532008,
+          "overall_macro_f1": 0.46411273476134807
+        },
+        {
+          "threshold": 0.6,
+          "emotion_f1": 0.5047169811320755,
+          "overall_macro_f1": 0.4628753515578272
+        },
+        {
+          "threshold": 0.65,
+          "emotion_f1": 0.4881889763779528,
+          "overall_macro_f1": 0.46012068409880674
+        }
+      ],
+      "fear": [
+        {
+          "threshold": 0.35,
+          "emotion_f1": 0.2711864406779661,
+          "overall_macro_f1": 0.46388638599248083
+        },
+        {
+          "threshold": 0.4,
+          "emotion_f1": 0.2791762013729977,
+          "overall_macro_f1": 0.4652180127749861
+        },
+        {
+          "threshold": 0.45,
+          "emotion_f1": 0.28428927680798005,
+          "overall_macro_f1": 0.46607019201414973
+        },
+        {
+          "threshold": 0.5,
+          "emotion_f1": 0.2655367231638418,
+          "overall_macro_f1": 0.4629447664067934
+        },
+        {
+          "threshold": 0.55,
+          "emotion_f1": 0.24074074074074073,
+          "overall_macro_f1": 0.4588121026696099
+        }
+      ]
+    },
+    "grouped_folds": [
+      {
+        "thresholds": {
+          "happy": 0.3499999940395355,
+          "sad": 0.5,
+          "anger": 0.4000000059604645,
+          "surprise": 0.4000000059604645,
+          "disgust": 0.550000011920929,
+          "fear": 0.4000000059604645
+        },
+        "macro_f1": 0.49078364465832375,
+        "micro_f1": 0.5264423076923077,
+        "subset_accuracy": 0.16417910447761194,
+        "per_emotion": {
+          "happy": {
+            "precision": 0.6277372262773723,
+            "recall": 0.7818181818181819,
+            "f1": 0.6963562753036437,
+            "support": 110,
+            "ground_truth_prevalence": 0.5472636815920398,
+            "predicted_prevalence": 0.681592039800995,
+            "predicted_positive_count": 137
+          },
+          "sad": {
+            "precision": 0.3829787234042553,
+            "recall": 0.631578947368421,
+            "f1": 0.4768211920529801,
+            "support": 57,
+            "ground_truth_prevalence": 0.2835820895522388,
+            "predicted_prevalence": 0.46766169154228854,
+            "predicted_positive_count": 94
+          },
+          "anger": {
+            "precision": 0.45121951219512196,
+            "recall": 0.8222222222222222,
+            "f1": 0.5826771653543307,
+            "support": 45,
+            "ground_truth_prevalence": 0.22388059701492538,
+            "predicted_prevalence": 0.4079601990049751,
+            "predicted_positive_count": 82
+          },
+          "surprise": {
+            "precision": 0.18181818181818182,
+            "recall": 0.7272727272727273,
+            "f1": 0.2909090909090909,
+            "support": 22,
+            "ground_truth_prevalence": 0.10945273631840796,
+            "predicted_prevalence": 0.43781094527363185,
+            "predicted_positive_count": 88
+          },
+          "disgust": {
+            "precision": 0.5576923076923077,
+            "recall": 0.6444444444444445,
+            "f1": 0.5979381443298969,
+            "support": 45,
+            "ground_truth_prevalence": 0.22388059701492538,
+            "predicted_prevalence": 0.25870646766169153,
+            "predicted_positive_count": 52
+          },
+          "fear": {
+            "precision": 0.19480519480519481,
+            "recall": 0.6521739130434783,
+            "f1": 0.3,
+            "support": 23,
+            "ground_truth_prevalence": 0.11442786069651742,
+            "predicted_prevalence": 0.38308457711442784,
+            "predicted_positive_count": 77
+          }
+        },
+        "multilabel_confusion": {
+          "happy": {
+            "true_negative": 40,
+            "false_positive": 51,
+            "false_negative": 24,
+            "true_positive": 86
+          },
+          "sad": {
+            "true_negative": 86,
+            "false_positive": 58,
+            "false_negative": 21,
+            "true_positive": 36
+          },
+          "anger": {
+            "true_negative": 111,
+            "false_positive": 45,
+            "false_negative": 8,
+            "true_positive": 37
+          },
+          "surprise": {
+            "true_negative": 107,
+            "false_positive": 72,
+            "false_negative": 6,
+            "true_positive": 16
+          },
+          "disgust": {
+            "true_negative": 133,
+            "false_positive": 23,
+            "false_negative": 16,
+            "true_positive": 29
+          },
+          "fear": {
+            "true_negative": 116,
+            "false_positive": 62,
+            "false_negative": 8,
+            "true_positive": 15
+          }
+        },
+        "fold": 0,
+        "train_videos": 136,
+        "held_out_videos": 35
+      },
+      {
+        "thresholds": {
+          "happy": 0.25,
+          "sad": 0.5,
+          "anger": 0.44999998807907104,
+          "surprise": 0.4000000059604645,
+          "disgust": 0.550000011920929,
+          "fear": 0.44999998807907104
+        },
+        "macro_f1": 0.5295817746427146,
+        "micro_f1": 0.5654596100278552,
+        "subset_accuracy": 0.12883435582822086,
+        "per_emotion": {
+          "happy": {
+            "precision": 0.5887096774193549,
+            "recall": 0.948051948051948,
+            "f1": 0.7263681592039801,
+            "support": 77,
+            "ground_truth_prevalence": 0.4723926380368098,
+            "predicted_prevalence": 0.7607361963190185,
+            "predicted_positive_count": 124
+          },
+          "sad": {
+            "precision": 0.5,
+            "recall": 0.7068965517241379,
+            "f1": 0.5857142857142857,
+            "support": 58,
+            "ground_truth_prevalence": 0.3558282208588957,
+            "predicted_prevalence": 0.5030674846625767,
+            "predicted_positive_count": 82
+          },
+          "anger": {
+            "precision": 0.39436619718309857,
+            "recall": 0.717948717948718,
+            "f1": 0.509090909090909,
+            "support": 39,
+            "ground_truth_prevalence": 0.2392638036809816,
+            "predicted_prevalence": 0.43558282208588955,
+            "predicted_positive_count": 71
+          },
+          "surprise": {
+            "precision": 0.2535211267605634,
+            "recall": 0.8181818181818182,
+            "f1": 0.3870967741935484,
+            "support": 22,
+            "ground_truth_prevalence": 0.13496932515337423,
+            "predicted_prevalence": 0.43558282208588955,
+            "predicted_positive_count": 71
+          },
+          "disgust": {
+            "precision": 0.5384615384615384,
+            "recall": 0.6511627906976745,
+            "f1": 0.5894736842105263,
+            "support": 43,
+            "ground_truth_prevalence": 0.26380368098159507,
+            "predicted_prevalence": 0.31901840490797545,
+            "predicted_positive_count": 52
+          },
+          "fear": {
+            "precision": 0.25862068965517243,
+            "recall": 0.7142857142857143,
+            "f1": 0.379746835443038,
+            "support": 21,
+            "ground_truth_prevalence": 0.12883435582822086,
+            "predicted_prevalence": 0.3558282208588957,
+            "predicted_positive_count": 58
+          }
+        },
+        "multilabel_confusion": {
+          "happy": {
+            "true_negative": 35,
+            "false_positive": 51,
+            "false_negative": 4,
+            "true_positive": 73
+          },
+          "sad": {
+            "true_negative": 64,
+            "false_positive": 41,
+            "false_negative": 17,
+            "true_positive": 41
+          },
+          "anger": {
+            "true_negative": 81,
+            "false_positive": 43,
+            "false_negative": 11,
+            "true_positive": 28
+          },
+          "surprise": {
+            "true_negative": 88,
+            "false_positive": 53,
+            "false_negative": 4,
+            "true_positive": 18
+          },
+          "disgust": {
+            "true_negative": 96,
+            "false_positive": 24,
+            "false_negative": 15,
+            "true_positive": 28
+          },
+          "fear": {
+            "true_negative": 99,
+            "false_positive": 43,
+            "false_negative": 6,
+            "true_positive": 15
+          }
+        },
+        "fold": 1,
+        "train_videos": 137,
+        "held_out_videos": 34
+      },
+      {
+        "thresholds": {
+          "happy": 0.44999998807907104,
+          "sad": 0.4000000059604645,
+          "anger": 0.5,
+          "surprise": 0.4000000059604645,
+          "disgust": 0.550000011920929,
+          "fear": 0.44999998807907104
+        },
+        "macro_f1": 0.35725896771257304,
+        "micro_f1": 0.4283837056504599,
+        "subset_accuracy": 0.14215686274509803,
+        "per_emotion": {
+          "happy": {
+            "precision": 0.7247706422018348,
+            "recall": 0.6929824561403509,
+            "f1": 0.7085201793721974,
+            "support": 114,
+            "ground_truth_prevalence": 0.5588235294117647,
+            "predicted_prevalence": 0.5343137254901961,
+            "predicted_positive_count": 109
+          },
+          "sad": {
+            "precision": 0.2905982905982906,
+            "recall": 0.85,
+            "f1": 0.43312101910828027,
+            "support": 40,
+            "ground_truth_prevalence": 0.19607843137254902,
+            "predicted_prevalence": 0.5735294117647058,
+            "predicted_positive_count": 117
+          },
+          "anger": {
+            "precision": 0.20588235294117646,
+            "recall": 0.7,
+            "f1": 0.3181818181818182,
+            "support": 30,
+            "ground_truth_prevalence": 0.14705882352941177,
+            "predicted_prevalence": 0.5,
+            "predicted_positive_count": 102
+          },
+          "surprise": {
+            "precision": 0.11940298507462686,
+            "recall": 0.4444444444444444,
+            "f1": 0.18823529411764706,
+            "support": 18,
+            "ground_truth_prevalence": 0.08823529411764706,
+            "predicted_prevalence": 0.3284313725490196,
+            "predicted_positive_count": 67
+          },
+          "disgust": {
+            "precision": 0.21428571428571427,
+            "recall": 0.75,
+            "f1": 0.3333333333333333,
+            "support": 20,
+            "ground_truth_prevalence": 0.09803921568627451,
+            "predicted_prevalence": 0.3431372549019608,
+            "predicted_positive_count": 70
+          },
+          "fear": {
+            "precision": 0.10344827586206896,
+            "recall": 0.375,
+            "f1": 0.16216216216216217,
+            "support": 16,
+            "ground_truth_prevalence": 0.0784313725490196,
+            "predicted_prevalence": 0.28431372549019607,
+            "predicted_positive_count": 58
+          }
+        },
+        "multilabel_confusion": {
+          "happy": {
+            "true_negative": 60,
+            "false_positive": 30,
+            "false_negative": 35,
+            "true_positive": 79
+          },
+          "sad": {
+            "true_negative": 81,
+            "false_positive": 83,
+            "false_negative": 6,
+            "true_positive": 34
+          },
+          "anger": {
+            "true_negative": 93,
+            "false_positive": 81,
+            "false_negative": 9,
+            "true_positive": 21
+          },
+          "surprise": {
+            "true_negative": 127,
+            "false_positive": 59,
+            "false_negative": 10,
+            "true_positive": 8
+          },
+          "disgust": {
+            "true_negative": 129,
+            "false_positive": 55,
+            "false_negative": 5,
+            "true_positive": 15
+          },
+          "fear": {
+            "true_negative": 136,
+            "false_positive": 52,
+            "false_negative": 10,
+            "true_positive": 6
+          }
+        },
+        "fold": 2,
+        "train_videos": 137,
+        "held_out_videos": 34
+      },
+      {
+        "thresholds": {
+          "happy": 0.3499999940395355,
+          "sad": 0.5,
+          "anger": 0.4000000059604645,
+          "surprise": 0.4000000059604645,
+          "disgust": 0.550000011920929,
+          "fear": 0.44999998807907104
+        },
+        "macro_f1": 0.4782501590765041,
+        "micro_f1": 0.5260196905766527,
+        "subset_accuracy": 0.1744186046511628,
+        "per_emotion": {
+          "happy": {
+            "precision": 0.6754385964912281,
+            "recall": 0.8105263157894737,
+            "f1": 0.7368421052631579,
+            "support": 95,
+            "ground_truth_prevalence": 0.5523255813953488,
+            "predicted_prevalence": 0.6627906976744186,
+            "predicted_positive_count": 114
+          },
+          "sad": {
+            "precision": 0.28205128205128205,
+            "recall": 0.5365853658536586,
+            "f1": 0.3697478991596639,
+            "support": 41,
+            "ground_truth_prevalence": 0.23837209302325582,
+            "predicted_prevalence": 0.45348837209302323,
+            "predicted_positive_count": 78
+          },
+          "anger": {
+            "precision": 0.45348837209302323,
+            "recall": 0.7090909090909091,
+            "f1": 0.5531914893617021,
+            "support": 55,
+            "ground_truth_prevalence": 0.31976744186046513,
+            "predicted_prevalence": 0.5,
+            "predicted_positive_count": 86
+          },
+          "surprise": {
+            "precision": 0.25,
+            "recall": 0.6521739130434783,
+            "f1": 0.3614457831325301,
+            "support": 23,
+            "ground_truth_prevalence": 0.13372093023255813,
+            "predicted_prevalence": 0.3488372093023256,
+            "predicted_positive_count": 60
+          },
+          "disgust": {
+            "precision": 0.5,
+            "recall": 0.5789473684210527,
+            "f1": 0.5365853658536586,
+            "support": 38,
+            "ground_truth_prevalence": 0.22093023255813954,
+            "predicted_prevalence": 0.2558139534883721,
+            "predicted_positive_count": 44
+          },
+          "fear": {
+            "precision": 0.19672131147540983,
+            "recall": 0.75,
+            "f1": 0.3116883116883117,
+            "support": 16,
+            "ground_truth_prevalence": 0.09302325581395349,
+            "predicted_prevalence": 0.3546511627906977,
+            "predicted_positive_count": 61
+          }
+        },
+        "multilabel_confusion": {
+          "happy": {
+            "true_negative": 40,
+            "false_positive": 37,
+            "false_negative": 18,
+            "true_positive": 77
+          },
+          "sad": {
+            "true_negative": 75,
+            "false_positive": 56,
+            "false_negative": 19,
+            "true_positive": 22
+          },
+          "anger": {
+            "true_negative": 70,
+            "false_positive": 47,
+            "false_negative": 16,
+            "true_positive": 39
+          },
+          "surprise": {
+            "true_negative": 104,
+            "false_positive": 45,
+            "false_negative": 8,
+            "true_positive": 15
+          },
+          "disgust": {
+            "true_negative": 112,
+            "false_positive": 22,
+            "false_negative": 16,
+            "true_positive": 22
+          },
+          "fear": {
+            "true_negative": 107,
+            "false_positive": 49,
+            "false_negative": 4,
+            "true_positive": 12
+          }
+        },
+        "fold": 3,
+        "train_videos": 137,
+        "held_out_videos": 34
+      },
+      {
+        "thresholds": {
+          "happy": 0.3499999940395355,
+          "sad": 0.4000000059604645,
+          "anger": 0.44999998807907104,
+          "surprise": 0.4000000059604645,
+          "disgust": 0.6499999761581421,
+          "fear": 0.44999998807907104
+        },
+        "macro_f1": 0.43523012667372596,
+        "micro_f1": 0.5331833520809899,
+        "subset_accuracy": 0.2532188841201717,
+        "per_emotion": {
+          "happy": {
+            "precision": 0.6648936170212766,
+            "recall": 0.8992805755395683,
+            "f1": 0.764525993883792,
+            "support": 139,
+            "ground_truth_prevalence": 0.5965665236051502,
+            "predicted_prevalence": 0.8068669527896996,
+            "predicted_positive_count": 188
+          },
+          "sad": {
+            "precision": 0.23157894736842105,
+            "recall": 0.55,
+            "f1": 0.32592592592592595,
+            "support": 40,
+            "ground_truth_prevalence": 0.17167381974248927,
+            "predicted_prevalence": 0.40772532188841204,
+            "predicted_positive_count": 95
+          },
+          "anger": {
+            "precision": 0.5568181818181818,
+            "recall": 0.7,
+            "f1": 0.620253164556962,
+            "support": 70,
+            "ground_truth_prevalence": 0.30042918454935624,
+            "predicted_prevalence": 0.3776824034334764,
+            "predicted_positive_count": 88
+          },
+          "surprise": {
+            "precision": 0.23170731707317074,
+            "recall": 0.6551724137931034,
+            "f1": 0.34234234234234234,
+            "support": 29,
+            "ground_truth_prevalence": 0.12446351931330472,
+            "predicted_prevalence": 0.351931330472103,
+            "predicted_positive_count": 82
+          },
+          "disgust": {
+            "precision": 0.43333333333333335,
+            "recall": 0.2708333333333333,
+            "f1": 0.3333333333333333,
+            "support": 48,
+            "ground_truth_prevalence": 0.20600858369098712,
+            "predicted_prevalence": 0.12875536480686695,
+            "predicted_positive_count": 30
+          },
+          "fear": {
+            "precision": 0.15789473684210525,
+            "recall": 0.391304347826087,
+            "f1": 0.225,
+            "support": 23,
+            "ground_truth_prevalence": 0.09871244635193133,
+            "predicted_prevalence": 0.2446351931330472,
+            "predicted_positive_count": 57
+          }
+        },
+        "multilabel_confusion": {
+          "happy": {
+            "true_negative": 31,
+            "false_positive": 63,
+            "false_negative": 14,
+            "true_positive": 125
+          },
+          "sad": {
+            "true_negative": 120,
+            "false_positive": 73,
+            "false_negative": 18,
+            "true_positive": 22
+          },
+          "anger": {
+            "true_negative": 124,
+            "false_positive": 39,
+            "false_negative": 21,
+            "true_positive": 49
+          },
+          "surprise": {
+            "true_negative": 141,
+            "false_positive": 63,
+            "false_negative": 10,
+            "true_positive": 19
+          },
+          "disgust": {
+            "true_negative": 168,
+            "false_positive": 17,
+            "false_negative": 35,
+            "true_positive": 13
+          },
+          "fear": {
+            "true_negative": 162,
+            "false_positive": 48,
+            "false_negative": 14,
+            "true_positive": 9
+          }
+        },
+        "fold": 4,
+        "train_videos": 137,
+        "held_out_videos": 34
+      }
+    ],
+    "grouped_thresholds": [
+      [
+        0.3499999940395355,
+        0.5,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.550000011920929,
+        0.4000000059604645
+      ],
+      [
+        0.25,
+        0.5,
+        0.44999998807907104,
+        0.4000000059604645,
+        0.550000011920929,
+        0.44999998807907104
+      ],
+      [
+        0.44999998807907104,
+        0.4000000059604645,
+        0.5,
+        0.4000000059604645,
+        0.550000011920929,
+        0.44999998807907104
+      ],
+      [
+        0.3499999940395355,
+        0.5,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.550000011920929,
+        0.44999998807907104
+      ],
+      [
+        0.3499999940395355,
+        0.4000000059604645,
+        0.44999998807907104,
+        0.4000000059604645,
+        0.6499999761581421,
+        0.44999998807907104
+      ]
+    ],
+    "grouped_stability_summary": {
+      "fold_macro_f1": [
+        0.49078364465832375,
+        0.5295817746427146,
+        0.35725896771257304,
+        0.4782501590765041,
+        0.43523012667372596
+      ],
+      "fold_macro_f1_mean": 0.4582209345527683,
+      "fold_macro_f1_sample_std": 0.0657186530179128,
+      "thresholds_by_emotion": {
+        "happy": [
+          0.3499999940395355,
+          0.25,
+          0.44999998807907104,
+          0.3499999940395355,
+          0.3499999940395355
+        ],
+        "sad": [
+          0.5,
+          0.5,
+          0.4000000059604645,
+          0.5,
+          0.4000000059604645
+        ],
+        "anger": [
+          0.4000000059604645,
+          0.44999998807907104,
+          0.5,
+          0.4000000059604645,
+          0.44999998807907104
+        ],
+        "surprise": [
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645
+        ],
+        "disgust": [
+          0.550000011920929,
+          0.550000011920929,
+          0.550000011920929,
+          0.550000011920929,
+          0.6499999761581421
+        ],
+        "fear": [
+          0.4000000059604645,
+          0.44999998807907104,
+          0.44999998807907104,
+          0.44999998807907104,
+          0.44999998807907104
+        ]
+      }
+    }
+  },
+  "acceptance": {
+    "validation_macro_f1_improved": true,
+    "max_individual_f1_regression": 0.0,
+    "all_regressions_within_0_02": true,
+    "not_only_positive_prevalence": true,
+    "recommendation": "Eligible for later locked test evaluation only after approval; do not deploy from validation result."
+  },
+  "limitations": [
+    "Thresholds are selected and assessed on the same validation split; grouped folds are a stability diagnostic.",
+    "No test data, labels, predictions, or metrics were loaded.",
+    "Per-member metrics were not calculated; the experiment concerns the existing ensemble.",
+    "No production code, frontend behavior, or checkpoints were modified.",
+    "The existing historical validation-calibrated result used a finer 0.01 grid; this phase intentionally used the predeclared coarse 0.05 grid, so the two calibrated values are not expected to match."
+  ],
+  "historical_reference": {
+    "source": "reports/mark3_step3_final_20261027_151500.json",
+    "fixed_0_5": {
+      "thresholds": {
+        "happy": 0.5,
+        "sad": 0.5,
+        "anger": 0.5,
+        "surprise": 0.5,
+        "disgust": 0.5,
+        "fear": 0.5
+      },
+      "macro_f1": 0.4629447664067934,
+      "micro_f1": 0.5219874357509994,
+      "subset_accuracy": 0.21788283658787255,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.7309160305343512,
+          "recall": 0.7158878504672898,
+          "f1": 0.7233238904627006,
+          "support": 535
+        },
+        "sad": {
+          "precision": 0.36519607843137253,
+          "recall": 0.6313559322033898,
+          "f1": 0.46273291925465837,
+          "support": 236
+        },
+        "anger": {
+          "precision": 0.42933333333333334,
+          "recall": 0.6736401673640168,
+          "f1": 0.5244299674267101,
+          "support": 239
+        },
+        "surprise": {
+          "precision": 0.2217391304347826,
+          "recall": 0.4473684210526316,
+          "f1": 0.29651162790697677,
+          "support": 114
+        },
+        "disgust": {
+          "precision": 0.4197952218430034,
+          "recall": 0.634020618556701,
+          "f1": 0.5051334702258727,
+          "support": 194
+        },
+        "fear": {
+          "precision": 0.1843137254901961,
+          "recall": 0.47474747474747475,
+          "f1": 0.2655367231638418,
+          "support": 99
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 297,
+          "false_positive": 141,
+          "false_negative": 152,
+          "true_positive": 383
+        },
+        "sad": {
+          "true_negative": 478,
+          "false_positive": 259,
+          "false_negative": 87,
+          "true_positive": 149
+        },
+        "anger": {
+          "true_negative": 520,
+          "false_positive": 214,
+          "false_negative": 78,
+          "true_positive": 161
+        },
+        "surprise": {
+          "true_negative": 680,
+          "false_positive": 179,
+          "false_negative": 63,
+          "true_positive": 51
+        },
+        "disgust": {
+          "true_negative": 609,
+          "false_positive": 170,
+          "false_negative": 71,
+          "true_positive": 123
+        },
+        "fear": {
+          "true_negative": 666,
+          "false_positive": 208,
+          "false_negative": 52,
+          "true_positive": 47
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    },
+    "validation_calibrated_existing_fine_grid": {
+      "thresholds": {
+        "happy": 0.3199999928474426,
+        "sad": 0.4300000071525574,
+        "anger": 0.4300000071525574,
+        "surprise": 0.4099999964237213,
+        "disgust": 0.5199999809265137,
+        "fear": 0.4300000071525574
+      },
+      "macro_f1": 0.4767119593256997,
+      "micro_f1": 0.5332671300893744,
+      "subset_accuracy": 0.1736896197327852,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.6463245492371706,
+          "recall": 0.8710280373831776,
+          "f1": 0.7420382165605095,
+          "support": 535
+        },
+        "sad": {
+          "precision": 0.34122287968441817,
+          "recall": 0.7330508474576272,
+          "f1": 0.46567967698519513,
+          "support": 236
+        },
+        "anger": {
+          "precision": 0.41284403669724773,
+          "recall": 0.7531380753138075,
+          "f1": 0.5333333333333333,
+          "support": 239
+        },
+        "surprise": {
+          "precision": 0.2084507042253521,
+          "recall": 0.6491228070175439,
+          "f1": 0.31556503198294245,
+          "support": 114
+        },
+        "disgust": {
+          "precision": 0.4368231046931408,
+          "recall": 0.6237113402061856,
+          "f1": 0.5138004246284501,
+          "support": 194
+        },
+        "fear": {
+          "precision": 0.19047619047619047,
+          "recall": 0.6060606060606061,
+          "f1": 0.2898550724637681,
+          "support": 99
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 183,
+          "false_positive": 255,
+          "false_negative": 69,
+          "true_positive": 466
+        },
+        "sad": {
+          "true_negative": 403,
+          "false_positive": 334,
+          "false_negative": 63,
+          "true_positive": 173
+        },
+        "anger": {
+          "true_negative": 478,
+          "false_positive": 256,
+          "false_negative": 59,
+          "true_positive": 180
+        },
+        "surprise": {
+          "true_negative": 578,
+          "false_positive": 281,
+          "false_negative": 40,
+          "true_positive": 74
+        },
+        "disgust": {
+          "true_negative": 623,
+          "false_positive": 156,
+          "false_negative": 73,
+          "true_positive": 121
+        },
+        "fear": {
+          "true_negative": 619,
+          "false_positive": 255,
+          "false_negative": 39,
+          "true_positive": 60
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    },
+    "comparison": {
+      "fixed_macro_f1_delta_vs_historical": 0.0,
+      "fixed_micro_f1_delta_vs_historical": 0.0,
+      "fixed_subset_accuracy_delta_vs_historical": 0.0,
+      "coarse_calibrated_macro_f1_delta_vs_existing_fine_grid": -0.0031506340407834177
+    }
+  }
+}

@@ -1,0 +1,727 @@
+{
+  "description": "Read-only validation evaluation and simulated split-at-gap context analysis",
+  "evaluation_split": "validation",
+  "test_data_loaded": false,
+  "device": "cuda",
+  "checkpoint": {
+    "path": "checkpoints\\mark3_temporal\\temporal_fusion_best.pt",
+    "epoch": 5,
+    "checkpoint_val_macro_f1_at_0_5": 0.444385967008847
+  },
+  "thresholds": {
+    "path": "checkpoints\\mark3_temporal\\temporal_fusion_thresholds.json",
+    "values": {
+      "happy": 0.28999999165534973,
+      "sad": 0.4099999964237213,
+      "anger": 0.30000001192092896,
+      "surprise": 0.5199999809265137,
+      "disgust": 0.41999998688697815,
+      "fear": 0.20000000298023224
+    },
+    "calibration_scope": "Full validation set; not recalibrated by context length or gap-status bucket."
+  },
+  "conditions": {
+    "full_context": {
+      "threshold_0_5": {
+        "macro_f1": 0.444385967008847,
+        "micro_f1": 0.49293824425366933,
+        "per_emotion_f1": {
+          "happy": 0.7056638811513464,
+          "sad": 0.43844856661045534,
+          "anger": 0.5009345794392523,
+          "surprise": 0.27353463587921845,
+          "disgust": 0.5,
+          "fear": 0.24773413897280966
+        }
+      },
+      "validation_calibrated_thresholds": {
+        "macro_f1": 0.46511355133803695,
+        "micro_f1": 0.5116169913165923,
+        "per_emotion_f1": {
+          "happy": 0.741042345276873,
+          "sad": 0.4857142857142857,
+          "anger": 0.5079825834542816,
+          "surprise": 0.27941176470588236,
+          "disgust": 0.5018050541516246,
+          "fear": 0.27472527472527475
+        }
+      },
+      "subgroups_at_threshold_0_5": {
+        "by_context_length": {
+          "1": {
+            "macro_f1": 0.44748073182764275,
+            "micro_f1": 0.477088948787062,
+            "per_emotion_f1": {
+              "happy": 0.7222222222222222,
+              "sad": 0.3140495867768595,
+              "anger": 0.48936170212765956,
+              "surprise": 0.39215686274509803,
+              "disgust": 0.46153846153846156,
+              "fear": 0.3055555555555556
+            },
+            "sample_count": 171,
+            "unstable_small_group": false
+          },
+          "2": {
+            "macro_f1": 0.3871452705886247,
+            "micro_f1": 0.4579831932773109,
+            "per_emotion_f1": {
+              "happy": 0.7218934911242604,
+              "sad": 0.23333333333333334,
+              "anger": 0.6229508196721312,
+              "surprise": 0.16129032258064516,
+              "disgust": 0.35555555555555557,
+              "fear": 0.22784810126582278
+            },
+            "sample_count": 137,
+            "unstable_small_group": false
+          },
+          "3": {
+            "macro_f1": 0.44275151359667264,
+            "micro_f1": 0.4986301369863014,
+            "per_emotion_f1": {
+              "happy": 0.7086614173228346,
+              "sad": 0.4,
+              "anger": 0.5652173913043478,
+              "surprise": 0.2903225806451613,
+              "disgust": 0.3076923076923077,
+              "fear": 0.38461538461538464
+            },
+            "sample_count": 102,
+            "unstable_small_group": false
+          },
+          "4": {
+            "macro_f1": 0.44160316807375627,
+            "micro_f1": 0.5179856115107914,
+            "per_emotion_f1": {
+              "happy": 0.7254901960784313,
+              "sad": 0.5,
+              "anger": 0.48484848484848486,
+              "surprise": 0.1568627450980392,
+              "disgust": 0.6285714285714286,
+              "fear": 0.15384615384615385
+            },
+            "sample_count": 82,
+            "unstable_small_group": false
+          },
+          "5": {
+            "macro_f1": 0.4321172673284092,
+            "micro_f1": 0.496,
+            "per_emotion_f1": {
+              "happy": 0.704225352112676,
+              "sad": 0.43478260869565216,
+              "anger": 0.5116279069767442,
+              "surprise": 0.36363636363636365,
+              "disgust": 0.4117647058823529,
+              "fear": 0.16666666666666666
+            },
+            "sample_count": 71,
+            "unstable_small_group": false
+          },
+          "6": {
+            "macro_f1": 0.43653884694276374,
+            "micro_f1": 0.49193548387096775,
+            "per_emotion_f1": {
+              "happy": 0.6285714285714286,
+              "sad": 0.47368421052631576,
+              "anger": 0.4864864864864865,
+              "surprise": 0.18604651162790697,
+              "disgust": 0.7111111111111111,
+              "fear": 0.13333333333333333
+            },
+            "sample_count": 64,
+            "unstable_small_group": false
+          },
+          "7": {
+            "macro_f1": 0.44144030333030826,
+            "micro_f1": 0.5818181818181818,
+            "per_emotion_f1": {
+              "happy": 0.7391304347826086,
+              "sad": 0.5161290322580645,
+              "anger": 0.7058823529411765,
+              "surprise": 0.0,
+              "disgust": 0.6875,
+              "fear": 0.0
+            },
+            "sample_count": 52,
+            "unstable_small_group": false
+          },
+          "8": {
+            "macro_f1": 0.4288728024432534,
+            "micro_f1": 0.49678012879484823,
+            "per_emotion_f1": {
+              "happy": 0.6884057971014492,
+              "sad": 0.5638297872340425,
+              "anger": 0.41711229946524064,
+              "surprise": 0.29508196721311475,
+              "disgust": 0.4976958525345622,
+              "fear": 0.1111111111111111
+            },
+            "sample_count": 294,
+            "unstable_small_group": false
+          }
+        },
+        "by_gap_status": {
+          "no_gap": {
+            "macro_f1": 0.4551353818128814,
+            "micro_f1": 0.5020491803278688,
+            "per_emotion_f1": {
+              "happy": 0.7154663518299882,
+              "sad": 0.47478991596638653,
+              "anger": 0.4885844748858447,
+              "surprise": 0.27155172413793105,
+              "disgust": 0.5168539325842697,
+              "fear": 0.26356589147286824
+            },
+            "sample_count": 775,
+            "unstable_small_group": false
+          },
+          "gap": {
+            "macro_f1": 0.39658889085934307,
+            "micro_f1": 0.4538799414348463,
+            "per_emotion_f1": {
+              "happy": 0.6695652173913044,
+              "sad": 0.2905982905982906,
+              "anger": 0.5567010309278351,
+              "surprise": 0.2828282828282828,
+              "disgust": 0.3880597014925373,
+              "fear": 0.1917808219178082
+            },
+            "sample_count": 198,
+            "unstable_small_group": false
+          }
+        },
+        "small_group_threshold": 30
+      },
+      "subgroups_at_validation_calibrated_thresholds": {
+        "by_context_length": {
+          "1": {
+            "macro_f1": 0.47473676691921124,
+            "micro_f1": 0.5085910652920962,
+            "per_emotion_f1": {
+              "happy": 0.792,
+              "sad": 0.3561643835616438,
+              "anger": 0.544,
+              "surprise": 0.4,
+              "disgust": 0.4657534246575342,
+              "fear": 0.2905027932960894
+            },
+            "sample_count": 171,
+            "unstable_small_group": false
+          },
+          "2": {
+            "macro_f1": 0.4041363264599502,
+            "micro_f1": 0.4672268907563025,
+            "per_emotion_f1": {
+              "happy": 0.7157894736842105,
+              "sad": 0.39473684210526316,
+              "anger": 0.5393258426966292,
+              "surprise": 0.16666666666666666,
+              "disgust": 0.3137254901960784,
+              "fear": 0.29457364341085274
+            },
+            "sample_count": 137,
+            "unstable_small_group": false
+          },
+          "3": {
+            "macro_f1": 0.45554704331960555,
+            "micro_f1": 0.5178571428571429,
+            "per_emotion_f1": {
+              "happy": 0.7746478873239436,
+              "sad": 0.45569620253164556,
+              "anger": 0.5161290322580645,
+              "surprise": 0.3,
+              "disgust": 0.34782608695652173,
+              "fear": 0.3389830508474576
+            },
+            "sample_count": 102,
+            "unstable_small_group": false
+          },
+          "4": {
+            "macro_f1": 0.4698545737286657,
+            "micro_f1": 0.5398773006134969,
+            "per_emotion_f1": {
+              "happy": 0.7457627118644068,
+              "sad": 0.5306122448979592,
+              "anger": 0.5333333333333333,
+              "surprise": 0.16326530612244897,
+              "disgust": 0.6153846153846154,
+              "fear": 0.23076923076923078
+            },
+            "sample_count": 82,
+            "unstable_small_group": false
+          },
+          "5": {
+            "macro_f1": 0.45528555589864156,
+            "micro_f1": 0.5167785234899329,
+            "per_emotion_f1": {
+              "happy": 0.7901234567901234,
+              "sad": 0.5185185185185185,
+              "anger": 0.4528301886792453,
+              "surprise": 0.37209302325581395,
+              "disgust": 0.45,
+              "fear": 0.14814814814814814
+            },
+            "sample_count": 71,
+            "unstable_small_group": false
+          },
+          "6": {
+            "macro_f1": 0.5210653551778527,
+            "micro_f1": 0.5551601423487544,
+            "per_emotion_f1": {
+              "happy": 0.717948717948718,
+              "sad": 0.4878048780487805,
+              "anger": 0.5531914893617021,
+              "surprise": 0.20512820512820512,
+              "disgust": 0.6956521739130435,
+              "fear": 0.4666666666666667
+            },
+            "sample_count": 64,
+            "unstable_small_group": false
+          },
+          "7": {
+            "macro_f1": 0.44316979438930665,
+            "micro_f1": 0.5454545454545454,
+            "per_emotion_f1": {
+              "happy": 0.7307692307692307,
+              "sad": 0.5454545454545454,
+              "anger": 0.6341463414634146,
+              "surprise": 0.0,
+              "disgust": 0.6486486486486487,
+              "fear": 0.1
+            },
+            "sample_count": 52,
+            "unstable_small_group": false
+          },
+          "8": {
+            "macro_f1": 0.45313166217871426,
+            "micro_f1": 0.5088566827697263,
+            "per_emotion_f1": {
+              "happy": 0.694006309148265,
+              "sad": 0.5855855855855856,
+              "anger": 0.44933920704845814,
+              "surprise": 0.29213483146067415,
+              "disgust": 0.5135135135135135,
+              "fear": 0.18421052631578946
+            },
+            "sample_count": 294,
+            "unstable_small_group": false
+          }
+        },
+        "by_gap_status": {
+          "no_gap": {
+            "macro_f1": 0.4659736798004657,
+            "micro_f1": 0.5129247749056056,
+            "per_emotion_f1": {
+              "happy": 0.7443298969072165,
+              "sad": 0.5087719298245614,
+              "anger": 0.48936170212765956,
+              "surprise": 0.2767857142857143,
+              "disgust": 0.5157232704402516,
+              "fear": 0.2608695652173913
+            },
+            "sample_count": 775,
+            "unstable_small_group": false
+          },
+          "gap": {
+            "macro_f1": 0.4551217425984868,
+            "micro_f1": 0.5061124694376528,
+            "per_emotion_f1": {
+              "happy": 0.7286821705426356,
+              "sad": 0.38461538461538464,
+              "anger": 0.592,
+              "surprise": 0.2916666666666667,
+              "disgust": 0.4155844155844156,
+              "fear": 0.3181818181818182
+            },
+            "sample_count": 198,
+            "unstable_small_group": false
+          }
+        },
+        "small_group_threshold": 30
+      }
+    },
+    "target_segment_only_diagnostic": {
+      "threshold_0_5": {
+        "macro_f1": 0.43576617920649124,
+        "micro_f1": 0.45776948203453105,
+        "per_emotion_f1": {
+          "happy": 0.6961325966850829,
+          "sad": 0.43178807947019865,
+          "anger": 0.5,
+          "surprise": 0.2476780185758514,
+          "disgust": 0.4980694980694981,
+          "fear": 0.2409288824383164
+        }
+      },
+      "validation_calibrated_thresholds": {
+        "macro_f1": 0.43902660040977515,
+        "micro_f1": 0.4629814408301736,
+        "per_emotion_f1": {
+          "happy": 0.7294117647058823,
+          "sad": 0.4323094425483504,
+          "anger": 0.4946524064171123,
+          "surprise": 0.25442834138486314,
+          "disgust": 0.5160142348754448,
+          "fear": 0.20734341252699784
+        }
+      },
+      "subgroups_at_threshold_0_5": {
+        "by_context_length": {
+          "1": {
+            "macro_f1": 0.44748073182764275,
+            "micro_f1": 0.477088948787062,
+            "per_emotion_f1": {
+              "happy": 0.7222222222222222,
+              "sad": 0.3140495867768595,
+              "anger": 0.48936170212765956,
+              "surprise": 0.39215686274509803,
+              "disgust": 0.46153846153846156,
+              "fear": 0.3055555555555556
+            },
+            "sample_count": 171,
+            "unstable_small_group": false
+          },
+          "2": {
+            "macro_f1": 0.40610551042556337,
+            "micro_f1": 0.4383561643835616,
+            "per_emotion_f1": {
+              "happy": 0.7204968944099379,
+              "sad": 0.38,
+              "anger": 0.5714285714285714,
+              "surprise": 0.1686746987951807,
+              "disgust": 0.33962264150943394,
+              "fear": 0.2564102564102564
+            },
+            "sample_count": 137,
+            "unstable_small_group": false
+          },
+          "3": {
+            "macro_f1": 0.40099547878787317,
+            "micro_f1": 0.42247191011235957,
+            "per_emotion_f1": {
+              "happy": 0.6386554621848739,
+              "sad": 0.425,
+              "anger": 0.5416666666666666,
+              "surprise": 0.273972602739726,
+              "disgust": 0.2857142857142857,
+              "fear": 0.24096385542168675
+            },
+            "sample_count": 102,
+            "unstable_small_group": false
+          },
+          "4": {
+            "macro_f1": 0.44551339288181396,
+            "micro_f1": 0.46551724137931033,
+            "per_emotion_f1": {
+              "happy": 0.7142857142857143,
+              "sad": 0.45454545454545453,
+              "anger": 0.5263157894736842,
+              "surprise": 0.15384615384615385,
+              "disgust": 0.6486486486486487,
+              "fear": 0.17543859649122806
+            },
+            "sample_count": 82,
+            "unstable_small_group": false
+          },
+          "5": {
+            "macro_f1": 0.38366439664227364,
+            "micro_f1": 0.4065573770491803,
+            "per_emotion_f1": {
+              "happy": 0.6842105263157895,
+              "sad": 0.375,
+              "anger": 0.46511627906976744,
+              "surprise": 0.25,
+              "disgust": 0.4,
+              "fear": 0.1276595744680851
+            },
+            "sample_count": 71,
+            "unstable_small_group": false
+          },
+          "6": {
+            "macro_f1": 0.5165178309215348,
+            "micro_f1": 0.5342465753424658,
+            "per_emotion_f1": {
+              "happy": 0.6857142857142857,
+              "sad": 0.44,
+              "anger": 0.5777777777777777,
+              "surprise": 0.2631578947368421,
+              "disgust": 0.6976744186046512,
+              "fear": 0.43478260869565216
+            },
+            "sample_count": 64,
+            "unstable_small_group": false
+          },
+          "7": {
+            "macro_f1": 0.41493875112491163,
+            "micro_f1": 0.45614035087719296,
+            "per_emotion_f1": {
+              "happy": 0.7058823529411765,
+              "sad": 0.4186046511627907,
+              "anger": 0.6,
+              "surprise": 0.07407407407407407,
+              "disgust": 0.6285714285714286,
+              "fear": 0.0625
+            },
+            "sample_count": 52,
+            "unstable_small_group": false
+          },
+          "8": {
+            "macro_f1": 0.43531615234075116,
+            "micro_f1": 0.46050670640834573,
+            "per_emotion_f1": {
+              "happy": 0.6847457627118644,
+              "sad": 0.5182186234817814,
+              "anger": 0.4392523364485981,
+              "surprise": 0.24186046511627907,
+              "disgust": 0.5192307692307693,
+              "fear": 0.2085889570552147
+            },
+            "sample_count": 294,
+            "unstable_small_group": false
+          }
+        },
+        "by_gap_status": {
+          "no_gap": {
+            "macro_f1": 0.4388380936309972,
+            "micro_f1": 0.4635645302897278,
+            "per_emotion_f1": {
+              "happy": 0.7031431897555297,
+              "sad": 0.45289256198347105,
+              "anger": 0.4801670146137787,
+              "surprise": 0.248565965583174,
+              "disgust": 0.5203619909502263,
+              "fear": 0.22789783889980353
+            },
+            "sample_count": 775,
+            "unstable_small_group": false
+          },
+          "gap": {
+            "macro_f1": 0.4150737094649442,
+            "micro_f1": 0.43498273878020716,
+            "per_emotion_f1": {
+              "happy": 0.6696035242290749,
+              "sad": 0.3466666666666667,
+              "anger": 0.584070796460177,
+              "surprise": 0.24390243902439024,
+              "disgust": 0.3684210526315789,
+              "fear": 0.2777777777777778
+            },
+            "sample_count": 198,
+            "unstable_small_group": false
+          }
+        },
+        "small_group_threshold": 30
+      },
+      "subgroups_at_validation_calibrated_thresholds": {
+        "by_context_length": {
+          "1": {
+            "macro_f1": 0.47473676691921124,
+            "micro_f1": 0.5085910652920962,
+            "per_emotion_f1": {
+              "happy": 0.792,
+              "sad": 0.3561643835616438,
+              "anger": 0.544,
+              "surprise": 0.4,
+              "disgust": 0.4657534246575342,
+              "fear": 0.2905027932960894
+            },
+            "sample_count": 171,
+            "unstable_small_group": false
+          },
+          "2": {
+            "macro_f1": 0.4136835340779863,
+            "micro_f1": 0.444121915820029,
+            "per_emotion_f1": {
+              "happy": 0.7032967032967034,
+              "sad": 0.3728813559322034,
+              "anger": 0.5544554455445545,
+              "surprise": 0.1518987341772152,
+              "disgust": 0.4375,
+              "fear": 0.2620689655172414
+            },
+            "sample_count": 137,
+            "unstable_small_group": false
+          },
+          "3": {
+            "macro_f1": 0.4151589440709145,
+            "micro_f1": 0.44866920152091255,
+            "per_emotion_f1": {
+              "happy": 0.7428571428571429,
+              "sad": 0.43956043956043955,
+              "anger": 0.4788732394366197,
+              "surprise": 0.28169014084507044,
+              "disgust": 0.3404255319148936,
+              "fear": 0.20754716981132076
+            },
+            "sample_count": 102,
+            "unstable_small_group": false
+          },
+          "4": {
+            "macro_f1": 0.4285991944377037,
+            "micro_f1": 0.457002457002457,
+            "per_emotion_f1": {
+              "happy": 0.7304347826086957,
+              "sad": 0.4864864864864865,
+              "anger": 0.46153846153846156,
+              "surprise": 0.16326530612244897,
+              "disgust": 0.6,
+              "fear": 0.12987012987012986
+            },
+            "sample_count": 82,
+            "unstable_small_group": false
+          },
+          "5": {
+            "macro_f1": 0.4129169681164588,
+            "micro_f1": 0.43575418994413406,
+            "per_emotion_f1": {
+              "happy": 0.7252747252747253,
+              "sad": 0.41935483870967744,
+              "anger": 0.4444444444444444,
+              "surprise": 0.2916666666666667,
+              "disgust": 0.47368421052631576,
+              "fear": 0.12307692307692308
+            },
+            "sample_count": 71,
+            "unstable_small_group": false
+          },
+          "6": {
+            "macro_f1": 0.4927503417634996,
+            "micro_f1": 0.5103857566765578,
+            "per_emotion_f1": {
+              "happy": 0.725,
+              "sad": 0.42857142857142855,
+              "anger": 0.5454545454545454,
+              "surprise": 0.2631578947368421,
+              "disgust": 0.6818181818181818,
+              "fear": 0.3125
+            },
+            "sample_count": 64,
+            "unstable_small_group": false
+          },
+          "7": {
+            "macro_f1": 0.4178917394253769,
+            "micro_f1": 0.44776119402985076,
+            "per_emotion_f1": {
+              "happy": 0.7096774193548387,
+              "sad": 0.39215686274509803,
+              "anger": 0.6222222222222222,
+              "surprise": 0.07407407407407407,
+              "disgust": 0.6666666666666666,
+              "fear": 0.0425531914893617
+            },
+            "sample_count": 52,
+            "unstable_small_group": false
+          },
+          "8": {
+            "macro_f1": 0.4271722369815176,
+            "micro_f1": 0.4507405022537025,
+            "per_emotion_f1": {
+              "happy": 0.6985915492957746,
+              "sad": 0.49110320284697506,
+              "anger": 0.4326530612244898,
+              "surprise": 0.24880382775119617,
+              "disgust": 0.5272727272727272,
+              "fear": 0.1646090534979424
+            },
+            "sample_count": 294,
+            "unstable_small_group": false
+          }
+        },
+        "by_gap_status": {
+          "no_gap": {
+            "macro_f1": 0.43775806974610054,
+            "micro_f1": 0.46407185628742514,
+            "per_emotion_f1": {
+              "happy": 0.7315634218289085,
+              "sad": 0.4450704225352113,
+              "anger": 0.48080133555926546,
+              "surprise": 0.2554890219560878,
+              "disgust": 0.5230125523012552,
+              "fear": 0.1906116642958748
+            },
+            "sample_count": 775,
+            "unstable_small_group": false
+          },
+          "gap": {
+            "macro_f1": 0.43937403169485667,
+            "micro_f1": 0.45862412761714855,
+            "per_emotion_f1": {
+              "happy": 0.7209302325581395,
+              "sad": 0.378698224852071,
+              "anger": 0.5503355704697986,
+              "surprise": 0.25,
+              "disgust": 0.47619047619047616,
+              "fear": 0.2600896860986547
+            },
+            "sample_count": 198,
+            "unstable_small_group": false
+          }
+        },
+        "small_group_threshold": 30
+      }
+    }
+  },
+  "target_only_interpretation": "Diagnostic only: this input ablation uses a model trained with full context and is not an independently trained baseline.",
+  "gap_policy_simulation": {
+    "definition": "For each target, retain the longest contiguous suffix ending at that target, using original segment numbers. No renumbering or fabricated embeddings.",
+    "note": "This is a distribution-only simulation. No model was trained or evaluated on simulated contexts.",
+    "splits": {
+      "train": {
+        "samples": 5004,
+        "existing_context_length_distribution": {
+          "1": 800,
+          "2": 626,
+          "3": 499,
+          "4": 412,
+          "5": 351,
+          "6": 295,
+          "7": 249,
+          "8": 1772
+        },
+        "simulated_split_at_gap_length_distribution": {
+          "1": 1253,
+          "2": 698,
+          "3": 462,
+          "4": 321,
+          "5": 260,
+          "6": 223,
+          "7": 196,
+          "8": 1591
+        },
+        "original_gap_status_counts": {
+          "gap": 972,
+          "no_gap": 4032
+        }
+      },
+      "val": {
+        "samples": 973,
+        "existing_context_length_distribution": {
+          "1": 171,
+          "2": 137,
+          "3": 102,
+          "4": 82,
+          "5": 71,
+          "6": 64,
+          "7": 52,
+          "8": 294
+        },
+        "simulated_split_at_gap_length_distribution": {
+          "1": 262,
+          "2": 148,
+          "3": 104,
+          "4": 71,
+          "5": 57,
+          "6": 47,
+          "7": 41,
+          "8": 243
+        },
+        "original_gap_status_counts": {
+          "gap": 198,
+          "no_gap": 775
+        }
+      }
+    }
+  },
+  "recommendation": "In Step 3, compare the existing metadata-aware policy against split-at-gap contexts using identical training seeds, model configuration, and validation-only checkpoint selection. Do not treat the simulated policy as superior before that controlled experiment."
+}

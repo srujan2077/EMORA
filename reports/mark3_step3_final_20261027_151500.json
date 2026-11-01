@@ -1,0 +1,512 @@
+{
+  "protocol": {
+    "name": "Mark 3 Step 3 locked final test evaluation",
+    "candidate": "split_at_gap",
+    "ensemble": "Arithmetic mean of five checkpoint probabilities.",
+    "threshold_calibration": "Per-emotion F1 grid search on averaged validation probabilities only; thresholds are frozen before test inference.",
+    "test_evaluated": true,
+    "test_used_for_selection_or_tuning": false
+  },
+  "checkpoint_metadata": [
+    {
+      "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_42\\split_at_gap\\best.pt",
+      "seed": 42,
+      "candidate": "split_at_gap",
+      "epoch": 6,
+      "val_macro_f1_at_0_5": 0.43942699200977614,
+      "config": {
+        "input_dim": 768,
+        "hidden_dim": 256,
+        "num_heads": 8,
+        "num_layers": 2,
+        "num_emotions": 6,
+        "max_sequence_length": 8,
+        "dropout": 0.15
+      },
+      "deterministic_algorithms": true
+    },
+    {
+      "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_123\\split_at_gap\\best.pt",
+      "seed": 123,
+      "candidate": "split_at_gap",
+      "epoch": 10,
+      "val_macro_f1_at_0_5": 0.45494914005862414,
+      "config": {
+        "input_dim": 768,
+        "hidden_dim": 256,
+        "num_heads": 8,
+        "num_layers": 2,
+        "num_emotions": 6,
+        "max_sequence_length": 8,
+        "dropout": 0.15
+      },
+      "deterministic_algorithms": true
+    },
+    {
+      "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_456\\split_at_gap\\best.pt",
+      "seed": 456,
+      "candidate": "split_at_gap",
+      "epoch": 4,
+      "val_macro_f1_at_0_5": 0.45085320131606393,
+      "config": {
+        "input_dim": 768,
+        "hidden_dim": 256,
+        "num_heads": 8,
+        "num_layers": 2,
+        "num_emotions": 6,
+        "max_sequence_length": 8,
+        "dropout": 0.15
+      },
+      "deterministic_algorithms": true
+    },
+    {
+      "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_789\\split_at_gap\\best.pt",
+      "seed": 789,
+      "candidate": "split_at_gap",
+      "epoch": 6,
+      "val_macro_f1_at_0_5": 0.4484963878578873,
+      "config": {
+        "input_dim": 768,
+        "hidden_dim": 256,
+        "num_heads": 8,
+        "num_layers": 2,
+        "num_emotions": 6,
+        "max_sequence_length": 8,
+        "dropout": 0.15
+      },
+      "deterministic_algorithms": true
+    },
+    {
+      "path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_2026\\split_at_gap\\best.pt",
+      "seed": 2026,
+      "candidate": "split_at_gap",
+      "epoch": 3,
+      "val_macro_f1_at_0_5": 0.4616117876404883,
+      "config": {
+        "input_dim": 768,
+        "hidden_dim": 256,
+        "num_heads": 8,
+        "num_layers": 2,
+        "num_emotions": 6,
+        "max_sequence_length": 8,
+        "dropout": 0.15
+      },
+      "deterministic_algorithms": true
+    }
+  ],
+  "model_config": {
+    "input_dim": 768,
+    "hidden_dim": 256,
+    "num_heads": 8,
+    "num_layers": 2,
+    "num_emotions": 6,
+    "max_sequence_length": 8,
+    "dropout": 0.15
+  },
+  "emotion_order": [
+    "happy",
+    "sad",
+    "anger",
+    "surprise",
+    "disgust",
+    "fear"
+  ],
+  "dataset": {
+    "data_dir": "C:\\SRUJAN\\multimodal_ai\\data\\processed\\mark3_temporal",
+    "train_windows": 5004,
+    "validation_windows": 973,
+    "test_windows": 884,
+    "split_integrity": {
+      "train_videos": 800,
+      "validation_videos": 171,
+      "train_validation_overlap_count": 0,
+      "test_videos": 173,
+      "validation_test_overlap_count": 0,
+      "train_test_overlap_count": 0
+    }
+  },
+  "validation": {
+    "fixed_0_5": {
+      "thresholds": {
+        "happy": 0.5,
+        "sad": 0.5,
+        "anger": 0.5,
+        "surprise": 0.5,
+        "disgust": 0.5,
+        "fear": 0.5
+      },
+      "macro_f1": 0.4629447664067934,
+      "micro_f1": 0.5219874357509994,
+      "subset_accuracy": 0.21788283658787255,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.7309160305343512,
+          "recall": 0.7158878504672898,
+          "f1": 0.7233238904627006,
+          "support": 535
+        },
+        "sad": {
+          "precision": 0.36519607843137253,
+          "recall": 0.6313559322033898,
+          "f1": 0.46273291925465837,
+          "support": 236
+        },
+        "anger": {
+          "precision": 0.42933333333333334,
+          "recall": 0.6736401673640168,
+          "f1": 0.5244299674267101,
+          "support": 239
+        },
+        "surprise": {
+          "precision": 0.2217391304347826,
+          "recall": 0.4473684210526316,
+          "f1": 0.29651162790697677,
+          "support": 114
+        },
+        "disgust": {
+          "precision": 0.4197952218430034,
+          "recall": 0.634020618556701,
+          "f1": 0.5051334702258727,
+          "support": 194
+        },
+        "fear": {
+          "precision": 0.1843137254901961,
+          "recall": 0.47474747474747475,
+          "f1": 0.2655367231638418,
+          "support": 99
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 297,
+          "false_positive": 141,
+          "false_negative": 152,
+          "true_positive": 383
+        },
+        "sad": {
+          "true_negative": 478,
+          "false_positive": 259,
+          "false_negative": 87,
+          "true_positive": 149
+        },
+        "anger": {
+          "true_negative": 520,
+          "false_positive": 214,
+          "false_negative": 78,
+          "true_positive": 161
+        },
+        "surprise": {
+          "true_negative": 680,
+          "false_positive": 179,
+          "false_negative": 63,
+          "true_positive": 51
+        },
+        "disgust": {
+          "true_negative": 609,
+          "false_positive": 170,
+          "false_negative": 71,
+          "true_positive": 123
+        },
+        "fear": {
+          "true_negative": 666,
+          "false_positive": 208,
+          "false_negative": 52,
+          "true_positive": 47
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    },
+    "validation_calibrated": {
+      "thresholds": {
+        "happy": 0.3199999928474426,
+        "sad": 0.4300000071525574,
+        "anger": 0.4300000071525574,
+        "surprise": 0.4099999964237213,
+        "disgust": 0.5199999809265137,
+        "fear": 0.4300000071525574
+      },
+      "macro_f1": 0.4767119593256997,
+      "micro_f1": 0.5332671300893744,
+      "subset_accuracy": 0.1736896197327852,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.6463245492371706,
+          "recall": 0.8710280373831776,
+          "f1": 0.7420382165605095,
+          "support": 535
+        },
+        "sad": {
+          "precision": 0.34122287968441817,
+          "recall": 0.7330508474576272,
+          "f1": 0.46567967698519513,
+          "support": 236
+        },
+        "anger": {
+          "precision": 0.41284403669724773,
+          "recall": 0.7531380753138075,
+          "f1": 0.5333333333333333,
+          "support": 239
+        },
+        "surprise": {
+          "precision": 0.2084507042253521,
+          "recall": 0.6491228070175439,
+          "f1": 0.31556503198294245,
+          "support": 114
+        },
+        "disgust": {
+          "precision": 0.4368231046931408,
+          "recall": 0.6237113402061856,
+          "f1": 0.5138004246284501,
+          "support": 194
+        },
+        "fear": {
+          "precision": 0.19047619047619047,
+          "recall": 0.6060606060606061,
+          "f1": 0.2898550724637681,
+          "support": 99
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 183,
+          "false_positive": 255,
+          "false_negative": 69,
+          "true_positive": 466
+        },
+        "sad": {
+          "true_negative": 403,
+          "false_positive": 334,
+          "false_negative": 63,
+          "true_positive": 173
+        },
+        "anger": {
+          "true_negative": 478,
+          "false_positive": 256,
+          "false_negative": 59,
+          "true_positive": 180
+        },
+        "surprise": {
+          "true_negative": 578,
+          "false_positive": 281,
+          "false_negative": 40,
+          "true_positive": 74
+        },
+        "disgust": {
+          "true_negative": 623,
+          "false_positive": 156,
+          "false_negative": 73,
+          "true_positive": 121
+        },
+        "fear": {
+          "true_negative": 619,
+          "false_positive": 255,
+          "false_negative": 39,
+          "true_positive": 60
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    }
+  },
+  "test": {
+    "fixed_0_5": {
+      "thresholds": {
+        "happy": 0.5,
+        "sad": 0.5,
+        "anger": 0.5,
+        "surprise": 0.5,
+        "disgust": 0.5,
+        "fear": 0.5
+      },
+      "macro_f1": 0.4810857488741122,
+      "micro_f1": 0.5346005346005346,
+      "subset_accuracy": 0.19796380090497737,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.7398373983739838,
+          "recall": 0.7309236947791165,
+          "f1": 0.7353535353535353,
+          "support": 498
+        },
+        "sad": {
+          "precision": 0.4175824175824176,
+          "recall": 0.6413502109704642,
+          "f1": 0.5058236272878536,
+          "support": 237
+        },
+        "anger": {
+          "precision": 0.4192546583850932,
+          "recall": 0.5844155844155844,
+          "f1": 0.488245931283906,
+          "support": 231
+        },
+        "surprise": {
+          "precision": 0.21839080459770116,
+          "recall": 0.456,
+          "f1": 0.29533678756476683,
+          "support": 125
+        },
+        "disgust": {
+          "precision": 0.48639455782312924,
+          "recall": 0.680952380952381,
+          "f1": 0.5674603174603174,
+          "support": 210
+        },
+        "fear": {
+          "precision": 0.20675105485232068,
+          "recall": 0.5104166666666666,
+          "f1": 0.29429429429429427,
+          "support": 96
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 258,
+          "false_positive": 128,
+          "false_negative": 134,
+          "true_positive": 364
+        },
+        "sad": {
+          "true_negative": 435,
+          "false_positive": 212,
+          "false_negative": 85,
+          "true_positive": 152
+        },
+        "anger": {
+          "true_negative": 466,
+          "false_positive": 187,
+          "false_negative": 96,
+          "true_positive": 135
+        },
+        "surprise": {
+          "true_negative": 555,
+          "false_positive": 204,
+          "false_negative": 68,
+          "true_positive": 57
+        },
+        "disgust": {
+          "true_negative": 523,
+          "false_positive": 151,
+          "false_negative": 67,
+          "true_positive": 143
+        },
+        "fear": {
+          "true_negative": 600,
+          "false_positive": 188,
+          "false_negative": 47,
+          "true_positive": 49
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    },
+    "validation_calibrated": {
+      "thresholds": {
+        "happy": 0.3199999928474426,
+        "sad": 0.4300000071525574,
+        "anger": 0.4300000071525574,
+        "surprise": 0.4099999964237213,
+        "disgust": 0.5199999809265137,
+        "fear": 0.4300000071525574
+      },
+      "macro_f1": 0.49103761803589646,
+      "micro_f1": 0.5457364341085271,
+      "subset_accuracy": 0.14819004524886878,
+      "per_emotion": {
+        "happy": {
+          "precision": 0.6642120765832106,
+          "recall": 0.9056224899598394,
+          "f1": 0.7663551401869159,
+          "support": 498
+        },
+        "sad": {
+          "precision": 0.3881578947368421,
+          "recall": 0.7468354430379747,
+          "f1": 0.5108225108225108,
+          "support": 237
+        },
+        "anger": {
+          "precision": 0.3893129770992366,
+          "recall": 0.6623376623376623,
+          "f1": 0.49038461538461536,
+          "support": 231
+        },
+        "surprise": {
+          "precision": 0.1978319783197832,
+          "recall": 0.584,
+          "f1": 0.29554655870445345,
+          "support": 125
+        },
+        "disgust": {
+          "precision": 0.49477351916376305,
+          "recall": 0.6761904761904762,
+          "f1": 0.5714285714285714,
+          "support": 210
+        },
+        "fear": {
+          "precision": 0.20761245674740483,
+          "recall": 0.625,
+          "f1": 0.3116883116883117,
+          "support": 96
+        }
+      },
+      "multilabel_confusion": {
+        "happy": {
+          "true_negative": 158,
+          "false_positive": 228,
+          "false_negative": 47,
+          "true_positive": 451
+        },
+        "sad": {
+          "true_negative": 368,
+          "false_positive": 279,
+          "false_negative": 60,
+          "true_positive": 177
+        },
+        "anger": {
+          "true_negative": 413,
+          "false_positive": 240,
+          "false_negative": 78,
+          "true_positive": 153
+        },
+        "surprise": {
+          "true_negative": 463,
+          "false_positive": 296,
+          "false_negative": 52,
+          "true_positive": 73
+        },
+        "disgust": {
+          "true_negative": 529,
+          "false_positive": 145,
+          "false_negative": 68,
+          "true_positive": 142
+        },
+        "fear": {
+          "true_negative": 559,
+          "false_positive": 229,
+          "false_negative": 36,
+          "true_positive": 60
+        }
+      },
+      "metric_definitions": {
+        "macro_f1": "Unweighted mean of six emotion-level F1 scores.",
+        "micro_f1": "Global F1 after pooling all emotion decisions.",
+        "subset_accuracy": "Fraction of windows with all six labels correct.",
+        "threshold_rule": "Predict positive when probability >= threshold."
+      }
+    }
+  }
+}
