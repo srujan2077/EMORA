@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 import logging
 import time
@@ -51,10 +52,24 @@ EMOTIONS = [
 # FastAPI
 # ============================================================
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Run subsystem initialisation on startup.
+
+    Preserves the previous ``@app.on_event("startup")`` behaviour: Mark 1
+    runs first, then Mark 2/Mark 3. Any subsystem failure is logged and
+    swallowed rather than crashing the app.
+    """
+    startup_event()
+    startup_mark2()
+    yield
+
+
 app = FastAPI(
     title="EMORA API",
     description="Multimodal Emotion Recognition API",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -244,7 +259,6 @@ def load_dataset():
 # Startup
 # ============================================================
 
-@app.on_event("startup")
 def startup_event():
     try:
         load_model()
@@ -689,7 +703,6 @@ def load_mark3():
     print("=" * 50 + "\n")
 
 
-@app.on_event("startup")
 def startup_mark2():
     try:
         load_mark2()

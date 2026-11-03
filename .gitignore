@@ -56,3 +56,10 @@ artifacts/
 .dvc/tmp/
 monitoring/reports/
 audit-results/validation_artifact_manifest.json
+
+# Pytest cache
+.pytest_cache/
+
+# Legacy backup clutter (redundant pre-refactor copies)
+scripts/*.pre_*_backup
+audit-results/*backup*/
