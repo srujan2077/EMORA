@@ -22,7 +22,7 @@ MARK3_CHECKPOINT_ROOT = Path(
 MARK3_REPORT_PATH = Path(
     os.getenv(
         "EMORA_MARK3_REPORT_PATH",
-        str(PROJECT_ROOT / "reports" / "mark3_step3_final_20261027_151500.json"),
+        str(PROJECT_ROOT / "configs" / "mark3_serving_thresholds.json"),
     )
 )
 CORS_ORIGINS = _origins()

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "policy": "fixed_0.5",
+  "threshold_rule": "Predict positive when probability >= threshold.",
+  "source": "Validation-only fixed-0.5 policy for the frozen Mark 3 five-model split_at_gap ensemble. Extracted from the validation block of the tracked evaluation report so that serving no longer reads a test-evaluation artifact. The threshold values are unchanged (all 0.5).",
+  "derived_from": {
+    "split": "validation",
+    "validation_windows": 973,
+    "threshold_policy": "fixed_0.5",
+    "mlflow_run_id": "a4e76034035844d2b0d0cb89458b94b2"
+  },
+  "thresholds": {
+    "happy": 0.5,
+    "sad": 0.5,
+    "anger": 0.5,
+    "surprise": 0.5,
+    "disgust": 0.5,
+    "fear": 0.5
+  }
+}

@@ -7,6 +7,7 @@ from typing import Sequence
 
 import torch
 
+from emora.protection import sealed_open
 from src.models.temporal_fusion_mark3 import TemporalFusionMark3
 
 
@@ -33,9 +34,10 @@ EXPECTED_MODEL_CONFIG = {
 DEFAULT_CHECKPOINT_ROOT = (
     ROOT / "checkpoints" / "mark3_step3" / "multiseed_20261027"
 )
-DEFAULT_REPORT_PATH = (
-    ROOT / "reports" / "mark3_step3_final_20261027_151500.json"
-)
+# Serving thresholds come from a validation-only config. The tracked
+# test-evaluation report is no longer a serving input: it is a sealed path
+# (see emora.protection) and its threshold values are unchanged (all 0.5).
+DEFAULT_REPORT_PATH = ROOT / "configs" / "mark3_serving_thresholds.json"
 
 
 @dataclass(frozen=True)
@@ -168,22 +170,14 @@ class Mark3Inference:
 
     def _load_thresholds(self) -> dict[str, float]:
         if not self.report_path.is_file():
-            raise FileNotFoundError(f"Missing Mark 3 report: {self.report_path}")
-        with self.report_path.open("r", encoding="utf-8") as file:
-            report = json.load(file)
-        try:
-            threshold_values = report["validation"]["fixed_0_5"]["thresholds"]
-        except (KeyError, TypeError):
-            # Keep compatibility with minimal test fixtures while requiring
-            # the production report to carry the explicit fixed policy.
-            try:
-                threshold_values = report["validation"]["validation_calibrated"][
-                    "thresholds"
-                ]
-            except (KeyError, TypeError) as exc:
-                raise ValueError(
-                    "Mark 3 report is missing fixed-0.5 validation thresholds."
-                ) from exc
+            raise FileNotFoundError(
+                f"Missing Mark 3 threshold config: {self.report_path}"
+            )
+        # Reading goes through the sealed-split guard: pointing this at a
+        # test-evaluation report requires EMORA_ALLOW_TEST_SPLIT=1.
+        with sealed_open(self.report_path, "r") as file:
+            payload = json.load(file)
+        threshold_values = self._threshold_values(payload)
 
         if set(threshold_values) != set(EMOTION_NAMES):
             raise ValueError("Mark 3 thresholds do not match the six emotions.")
@@ -193,6 +187,28 @@ class Mark3Inference:
         if any(value != 0.5 for value in thresholds.values()):
             raise ValueError("Mark 3 production policy requires fixed 0.5 thresholds.")
         return thresholds
+
+    @staticmethod
+    def _threshold_values(payload: object) -> dict:
+        """Read the explicit serving config, or a legacy evaluation report.
+
+        The default source is ``configs/mark3_serving_thresholds.json``. The
+        nested report shape remains readable only so historical validation
+        reports and test fixtures keep working; it is never the default path.
+        """
+        if isinstance(payload, dict) and isinstance(payload.get("thresholds"), dict):
+            return payload["thresholds"]
+        try:
+            return payload["validation"]["fixed_0_5"]["thresholds"]
+        except (KeyError, TypeError):
+            try:
+                return payload["validation"]["validation_calibrated"][
+                    "thresholds"
+                ]
+            except (KeyError, TypeError) as exc:
+                raise ValueError(
+                    "Mark 3 thresholds are missing fixed-0.5 validation values."
+                ) from exc
 
     def _load_models(self) -> tuple[list[TemporalFusionMark3], list[dict]]:
         models = []
