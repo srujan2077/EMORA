@@ -6,8 +6,8 @@ stages:
     deps:
     - path: audit-results/baseline_pin/mark3_baseline_pin.json
       hash: md5
-      md5: 150d0e4af5ee13f2c6e4da9167986ec4
-      size: 30575
+      md5: 278a9ac9ccb7a42c9b31d4546da7fc43
+      size: 29335
     - path: checkpoints/mark3_step3/multiseed_20261027
       hash: md5
       md5: d751713988987e9331980363e24189ce.dir
@@ -28,16 +28,16 @@ stages:
       nfiles: 7
     - path: scripts/evaluate_mark3_step3_final.py
       hash: md5
-      md5: 29d346f685337752bdba8ba23e1fa90d
-      size: 15720
+      md5: 8c2c97d07ab8de30b4653b86d618f35d
+      size: 15304
     - path: scripts/train_mark3_step3_controlled.py
       hash: md5
-      md5: 626fc03fa74278d129e644b1379d7fd1
-      size: 16438
+      md5: 54d875308486a49cc68e76c9886a9c92
+      size: 16033
     - path: src/models/temporal_fusion_mark3.py
       hash: md5
-      md5: 263cf3ac669b8bbce5f66fd74a332eb8
-      size: 8496
+      md5: 83559afa051b265f9f1a99b1560c009a
+      size: 8247
     outs:
     - path: reports/repro/mark3_baseline_repro.json
       hash: md5

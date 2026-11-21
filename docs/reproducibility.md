@@ -169,12 +169,16 @@ original bytes (`md5 4a1ed894287d48c806734b9b895e1b6f`, 3051 bytes).
 **Diagnosis rule:** if `dvc status` calls a dependency modified but `git diff`
 shows nothing, check line endings before believing it.
 
-**2. `.gitattributes` is deliberately narrow, so it does not cover everything.**
-It declares exactly two rules:
+**2. `.gitattributes` covers the DVC dependencies that were actually rewritten.**
+It declares six rules:
 
 ```text
 reports/repro/*.json text eol=lf
 *.pt binary
+audit-results/baseline_pin/mark3_baseline_pin.json text eol=lf
+scripts/evaluate_mark3_step3_final.py text eol=lf
+scripts/train_mark3_step3_controlled.py text eol=lf
+src/models/temporal_fusion_mark3.py text eol=lf
 ```
 
 What those do: a reproduction report that is ever committed (or force-added)
@@ -184,14 +188,47 @@ and `git ls-files --eol` reports `i/lf w/crlf attr/text eol=lf`. A `.pt` file is
 never text-converted, diffed or merged (`git check-attr` resolves `binary: set`,
 `text: unset`, `diff: unset`).
 
-What they do **not** do: they do not cover `configs/baseline_contract.json` —
-the file that actually tripped in Step 3 — and they cannot change DVC's hashing,
-which reads bytes and ignores git attributes entirely. That file stays
-LF-in-index/`core.autocrlf`-dependent-in-worktree, so on a Windows clone a
-`dvc status` after checkout can still report it modified. Fixing that needs an
-`eol=lf` rule for the contract (outside this step's narrow-rules scope) or a DVC
-run on the checkout platform; it is recorded here as an **open trap**, not
-silently patched.
+What they do **not** do: they cannot change DVC's hashing, which reads bytes
+and ignores git attributes entirely; the attribute rules work only because they
+make the *working tree* bytes equal the index bytes, so there is nothing left
+for `core.autocrlf` to mangle. They also do not cover
+`configs/baseline_contract.json` — the file that first tripped in Step 3. That
+file stays LF-in-index/`core.autocrlf`-dependent-in-worktree and is not a
+locked DVC dependency, so on a Windows clone it can still show a worktree hash
+difference without a `dvc status` consequence. Fixing it would need an `eol=lf`
+rule for the contract; it remains an **open trap**, recorded and not silently
+patched.
+
+**2a. The four rewritten dependencies were normalised (done).** In Step 3 the
+lock recorded CRLF byte hashes for four dependencies:
+
+```text
+scripts/evaluate_mark3_step3_final.py
+scripts/train_mark3_step3_controlled.py
+src/models/temporal_fusion_mark3.py
+audit-results/baseline_pin/mark3_baseline_pin.json
+```
+
+They are now normalised. Note what `git add --renormalize` does and does not do:
+those four files were **already LF in the index** (`i/lf w/crlf`) — the CRLF
+existed only in the working tree, where `core.autocrlf=true` had rewritten it on
+checkout. Renormalizing therefore staged nothing at all. The fix was to add the
+four `eol=lf` rules above and re-check out the files, which made the working
+tree LF (`i/lf w/lf`). Content did not change: the HEAD blob SHAs were identical
+before and after (`fbaea4c6…`, `b3ad7ef8…`, `5410bd43…`, `42a5c5ff…`) and
+`git diff HEAD` over those paths was empty. Only line endings moved — sizes fell
+by exactly one byte per CRLF (15,720→15,304, 16,438→16,033, 8,496→8,247,
+30,575→29,335). `dvc commit -f` then re-recorded the four LF md5s in `dvc.lock`,
+after which `dvc status` reported `Data and pipelines are up to date.`
+
+The pin file is the test-split guard anchor, so it was checked separately after
+the rewrite: it still parses as JSON and still contains the pinned anchor
+`b376f40c…5593`.
+
+**The lock is now platform-stable for these four deps, but that is an inference,
+not a measurement.** No Linux checkout exists here (no Docker, no WSL), so the
+claim is: *the index and working tree now agree, therefore a Linux checkout
+receives LF and recomputes the same md5s.* The final proof is the first CI run.
 
 **3. Report bytes are platform-dependent, including the DVC out.** The harness
 writes with `Path.write_text`, so on Windows the recorded out contains CRLF (316
@@ -244,13 +281,17 @@ reproduction result and should run even when `make repro` fails.
 
 ### CI first-run checklist
 
-The traps above turn a silent line-ending failure into a confusing "modified"
-report. Run these before interpreting any CI result:
+The line-ending trap is now fixed at the source (trap 2a), but a fix that is only
+asserted locally is not proven. These checks confirm the fix on the first Linux
+checkout and catch any dependency the rules missed:
 
 - [ ] Pin DVC to `3.66.1` (the series that wrote the lock — it records no
       version itself).
 - [ ] On the **first Linux checkout**, run `dvc status` and require
-      `Data and pipelines are up to date.` — before running anything else.
+      `Data and pipelines are up to date.` — **this is the verification of the
+      fix, not a search for a bug.** The four normalised deps must produce the
+      same md5s there as they do here; a "modified" dependency means the fix did
+      not hold and the trap is still live.
 - [ ] If a *dependency* is flagged modified, compare `git status` / `git diff`.
       Clean tree + "modified" dependency means line endings (trap 1), not data
       drift.
@@ -274,9 +315,11 @@ See the Step 2 and Step 3 reports. Not exercised on this machine:
 - **DVC remote end-to-end** — no remote configured at all.
 - **The `shared_hardware_ci` tolerance profile** — never run; see above.
 - **`.gitattributes` on a real Linux checkout** — neither Docker nor WSL is
-  available, so **.gitattributes added; not verified on a Linux checkout.** Only
-  the git half was verified locally (CRLF worktree → LF index blob, above); the
-  DVC half (a Linux run producing an LF out) was not.
+  available, so **fix applied locally; not verified on a Linux checkout.** The
+  four normalised deps now read `i/lf w/lf` here and their `dvc.lock` md5s were
+  re-recorded from LF bytes, which makes the lock platform-stable by
+  construction — but the first Linux `dvc status` is still the proof, and it has
+  not run.
 - **Real Evidently drift on real data** — `scripts/evidently_real_drift.py` is
   delivered but has not been executed against the cached window artifacts.
 - **Raw-media inference** — `data/raw/` is empty; see
