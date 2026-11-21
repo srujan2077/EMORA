@@ -1,0 +1,10 @@
+# Narrow, deliberate rules only. Everything else keeps git's default handling.
+#
+# DVC hashes raw bytes; git may normalise them. A reproduction report checked
+# out on a Linux runner must be byte-identical to the one that produced the
+# recorded DVC hash, so pin it to LF rather than inheriting core.autocrlf.
+reports/repro/*.json text eol=lf
+
+# Torch checkpoints are opaque binary payloads. Never let git attempt text
+# conversion or textual diffing on them.
+*.pt binary

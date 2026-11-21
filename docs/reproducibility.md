@@ -20,11 +20,18 @@ Useful flags:
 | Flag | Purpose |
 | --- | --- |
 | `--tolerance-profile same_hardware` | default; `1e-4` (see contract) |
-| `--tolerance-profile shared_hardware_ci` | `1e-3`; different GPU/driver or CPU-only CI |
+| `--tolerance-profile shared_hardware_ci` | `1e-3`; **untested path** — never executed (see below) |
 | `--tolerance X --tolerance-reason "..."` | manual bound; the reason is required and recorded |
 | `--device auto\|cpu\|cuda` | inference device |
 | `--no-mlflow` | skip tracking; JSON report is still written |
 | `--output PATH` | explicit report path |
+
+**The `shared_hardware_ci` profile is an untested path.** It has never been run:
+every recorded run happened on the single reference machine (RTX 4050 Laptop,
+torch 2.14.0+cu130) using `same_hardware`. The `1e-3` value is a *proposed*
+bound with a written reason in `configs/baseline_contract.json`, not a
+*validated* one. A future reader must not treat a green `shared_hardware_ci`
+run as evidence until such a run has actually been performed and recorded.
 
 ## What the harness does
 
@@ -42,13 +49,54 @@ Useful flags:
 5. Compares `macro_f1`, `micro_f1`, `subset_accuracy` to the reference within
    the tolerance, writes `reports/repro/mark3_baseline_repro_<UTC>.json`, and
    logs parameters, metrics, and the report to MLflow (experiment
-   `EMORA-Mark3-Validation`).
+   `EMORA-Mark3-Validation`) **unless `--no-mlflow` is passed**.
 6. Measures wall-clock runtime for verification + load + inference, and peak
    `torch.cuda.max_memory_allocated`.
 
 The reference metrics are the *recorded* validation metrics of MLflow run
 `a4e76034035844d2b0d0cb89458b94b2` (git commit `90c03eb`). Reproducing at
 `HEAD` therefore also answers "did the pinned commit's numbers survive?".
+
+### `--no-mlflow` is exercised in both directions
+
+Both paths were run explicitly; metrics are identical, only the tracking side
+effect differs:
+
+| Run | Flag | Exit | MLflow runs in `EMORA-Mark3-Validation` | Report `mlflow` block |
+| --- | --- | --- | --- | --- |
+| A | `--no-mlflow` | `0` (`RESULT: PASS`) | 4 → **4** (no new run) | absent |
+| B | *(default)* | `0` (`RESULT: PASS`) | 4 → **5** (new run `2246801afc3a431482d36a130ec40735`) | `run_id` + `experiment` |
+
+Both runs reported `macro_f1` 0.4629447664, `micro_f1` 0.5219874358,
+`subset_accuracy` 0.2178828366, with `|diff|` of 6.793e-12, 4.900e-11 and
+1.213e-11 against the reference. The DVC stage uses `--no-mlflow` deliberately:
+a reproduction check should not write tracking state every time `dvc repro`
+runs. Use the default (tracking on) when recording a run on purpose.
+
+## Runtime is a distribution, not a number
+
+The harness reports its own wall-clock for verification + load + inference,
+which excludes Python start-up and the `torch` import. Both figures vary run to
+run on identical hardware, so neither is "the runtime".
+
+Five consecutive timed runs on the reference machine, process wall-clock
+(`--no-mlflow`):
+
+| Run | Wall-clock | Harness-reported runtime |
+| --- | --- | --- |
+| 1 | 33.01 s | 9.64 s |
+| 2 | 18.34 s | 5.84 s |
+| 3 | 24.18 s | 6.63 s |
+| 4 | 20.24 s | 6.20 s |
+| 5 | 27.72 s | 9.10 s |
+
+Wall-clock: min 18.34 s, median 24.18 s, max 33.01 s (1.80x spread).
+Harness-reported runtime across every run this session spans 2.38 s to 9.64 s
+(4.03x), which exceeds 2x. Suspected cause, not investigated: GPU power-state
+transitions and laptop thermals on a shared desktop machine, plus first-run CUDA
+context setup. Treat the spread as a known artifact of this box and quote a
+distribution, never a single number. No timing here is a performance, latency or
+throughput claim.
 
 ### Failure semantics
 
@@ -82,6 +130,89 @@ The tracked test-evaluation report stays in the repository, pinned in
 `api/config.py` now point at `configs/mark3_serving_thresholds.json`, whose
 values are identical (all `0.5`).
 
+## DVC stage: outs added, remote still unconfigured
+
+`dvc.yaml` declares one stage, `mark3_validation_preflight`. Until Step 3 it
+listed only `deps` and no `outs`, and the repository had no `dvc.lock`, so DVC
+had no record that the stage had ever produced anything: every `dvc status`
+reported all dependencies as modified, permanently.
+
+The stage now is:
+
+- `cmd`: `python -m emora.eval.baseline --no-mlflow --output reports/repro/mark3_baseline_repro.json`
+  — the validation-only harness, never `--evaluate-test`;
+- `deps`: the `emora/` package, `configs/baseline_contract.json`, the pin,
+  `scripts/evaluate_mark3_step3_final.py`,
+  `scripts/train_mark3_step3_controlled.py`,
+  `src/models/temporal_fusion_mark3.py`, `val_windows.pt`, and the multiseed
+  checkpoint directory;
+- `outs`: `reports/repro/mark3_baseline_repro.json`.
+
+`reports/repro/` is gitignored (generated run output), so the out is a DVC-only
+artifact: `git status` stays clean while `dvc.lock` records its hash.
+
+**No remote is configured** — `.dvc/config` is empty, so `dvc push` / `dvc pull`
+are unavailable and this versioning is local-only. A portable, `dvc pull`-able
+setup remains open work.
+
+Line endings are the main cross-platform hazard in this stage; see the next
+section.
+
+## Known cross-platform traps
+
+**1. DVC hashes raw bytes; git normalises them.** The reference machine runs
+with `core.autocrlf=true`. A git checkout that rewrites a dependency from LF to
+CRLF changes its DVC md5 with no semantic change — `+44` bytes when it happened
+here — and `dvc status` reports the stage as modified. That happened once during
+Step 3 on `configs/baseline_contract.json` and was reverted by restoring the
+original bytes (`md5 4a1ed894287d48c806734b9b895e1b6f`, 3051 bytes).
+**Diagnosis rule:** if `dvc status` calls a dependency modified but `git diff`
+shows nothing, check line endings before believing it.
+
+**2. `.gitattributes` is deliberately narrow, so it does not cover everything.**
+It declares exactly two rules:
+
+```text
+reports/repro/*.json text eol=lf
+*.pt binary
+```
+
+What those do: a reproduction report that is ever committed (or force-added)
+normalises to LF in the index — verified locally by force-adding a CRLF probe:
+32 bytes with 3 CRLF in the worktree became a 29-byte index blob with 0 CRLF,
+and `git ls-files --eol` reports `i/lf w/crlf attr/text eol=lf`. A `.pt` file is
+never text-converted, diffed or merged (`git check-attr` resolves `binary: set`,
+`text: unset`, `diff: unset`).
+
+What they do **not** do: they do not cover `configs/baseline_contract.json` —
+the file that actually tripped in Step 3 — and they cannot change DVC's hashing,
+which reads bytes and ignores git attributes entirely. That file stays
+LF-in-index/`core.autocrlf`-dependent-in-worktree, so on a Windows clone a
+`dvc status` after checkout can still report it modified. Fixing that needs an
+`eol=lf` rule for the contract (outside this step's narrow-rules scope) or a DVC
+run on the checkout platform; it is recorded here as an **open trap**, not
+silently patched.
+
+**3. Report bytes are platform-dependent, including the DVC out.** The harness
+writes with `Path.write_text`, so on Windows the recorded out contains CRLF (316
+CRLF pairs in the 10,618-byte out, md5 `6d0f0da832dfba4a988a0ae36ff3727c`). A
+Linux runner writes LF for the same stage, so its out hash differs and
+`dvc status` will report the out as modified after the first Linux run. That is
+the intended detection, not corruption: the lock records bytes, the bytes
+genuinely differ, and the *deps* are the part that must agree. The report also
+embeds a run timestamp, so the out is never byte-stable across two runs on one
+machine either.
+
+**4. `dvc.lock` carries no DVC version.** Its first line is `schema: '2.0'`; the
+file contains no `dvc:` field. So the lock is **not** pinned to 3.66.1 —
+nothing in it records its writer. It was produced by DVC **3.66.1 (pip)**,
+Python 3.12.10, on Windows 11, and the repository should be treated as tied to
+that series. A CI runner whose DVC cannot read `schema: '2.0'` fails loudly at
+load; the quieter risk is a *newer* DVC silently rewriting the lock during a
+run, because no version is recorded to compare against. Pin DVC in CI
+(`dvc==3.66.1`) and regenerate the lock deliberately — never as a side effect of
+an unrelated `dvc repro`.
+
 ## Design note: wiring this into CI (not implemented in this step)
 
 The harness is deliberately **not** in `.github/workflows` yet. Doing it
@@ -111,8 +242,43 @@ artifacts, `python scripts/pin_baseline_manifest.py --check`, then `make repro`,
 then `make guard-test`. The pin check and the guard test are independent of the
 reproduction result and should run even when `make repro` fails.
 
+### CI first-run checklist
+
+The traps above turn a silent line-ending failure into a confusing "modified"
+report. Run these before interpreting any CI result:
+
+- [ ] Pin DVC to `3.66.1` (the series that wrote the lock — it records no
+      version itself).
+- [ ] On the **first Linux checkout**, run `dvc status` and require
+      `Data and pipelines are up to date.` — before running anything else.
+- [ ] If a *dependency* is flagged modified, compare `git status` / `git diff`.
+      Clean tree + "modified" dependency means line endings (trap 1), not data
+      drift.
+- [ ] If only the out `reports/repro/mark3_baseline_repro.json` is flagged,
+      confirm it is the CRLF/timestamp artifact (trap 3) by comparing hashes,
+      then regenerate the lock deliberately.
+- [ ] Record which tolerance profile the runner used in the workflow log; the
+      JSON report carries it too.
+
 ## Not verified in this environment
 
-See the Step 2 report: CI execution, Docker build/run, and DVC end-to-end
-versioning could not be exercised on this machine (no `docker`, no `act`, no
-hosted CI logs, no DVC remote).
+See the Step 2 and Step 3 reports. Not exercised on this machine:
+
+- **`make` itself** — not installed, and no WSL. `Makefile present; recipes
+  exercised manually; make not yet executed end-to-end.` Every recipe was run as
+  its literal shell command instead.
+- **CI execution** — no `act`, no hosted CI logs.
+- **Docker / `compose.yaml`** — no `docker`. The `./configs:/configs:ro` mount
+  and the `EMORA_MARK3_REPORT_PATH=/configs/mark3_serving_thresholds.json`
+  default are *configured, unverified (Docker unavailable)*.
+- **DVC remote end-to-end** — no remote configured at all.
+- **The `shared_hardware_ci` tolerance profile** — never run; see above.
+- **`.gitattributes` on a real Linux checkout** — neither Docker nor WSL is
+  available, so **.gitattributes added; not verified on a Linux checkout.** Only
+  the git half was verified locally (CRLF worktree → LF index blob, above); the
+  DVC half (a Linux run producing an LF out) was not.
+- **Real Evidently drift on real data** — `scripts/evidently_real_drift.py` is
+  delivered but has not been executed against the cached window artifacts.
+- **Raw-media inference** — `data/raw/` is empty; see
+  `docs/mark4/raw_media_feature_space_note.md` and the blocking gate in
+  `docs/mark4/feature_extractor_equivalence_plan.md`.

@@ -56,6 +56,7 @@ artifacts/
 .dvc/tmp/
 monitoring/reports/
 reports/repro/
+reports/drift/
 audit-results/validation_artifact_manifest.json
 
 # Pytest cache
