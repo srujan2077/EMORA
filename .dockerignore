@@ -1,4 +1,4 @@
-# Keep the ACR build context to source + requirements only.
+# Keep the build context to source plus the serving artifacts only.
 .git
 .github
 .venv
@@ -7,9 +7,11 @@ venv
 *.py[cod]
 .pytest_cache
 
-# Large local artifacts are runtime mounts, never build inputs.
-data
-checkpoints
+frontend
+node_modules
+docs
+tests
+
 reports
 outputs
 artifacts
@@ -18,7 +20,18 @@ mlflow.db
 .dvc/cache
 .dvc/tmp
 
-frontend
-node_modules
-docs
-tests
+# Checkpoints: only the frozen serving artifacts are sent.
+checkpoints/*
+!checkpoints/mark1_best.pt
+!checkpoints/mark2_best.pt
+!checkpoints/mark2_thresholds.json
+!checkpoints/mark3_step3
+checkpoints/mark3_step3/*
+!checkpoints/mark3_step3/multiseed_20261027
+
+# Processed data: only the aligned Mark 1 CSD set. The sealed Mark 3 test split
+# (data/processed/mark3_temporal/test_windows.pt) is deliberately excluded.
+data/*
+!data/processed
+data/processed/*
+!data/processed/aligned_mark1
