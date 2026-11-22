@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "fixed",
+  "description": "Single source of truth for the seed set used by every training, ablation and calibration protocol in this repository. Documents and scripts must point here instead of restating the integers, so that a future change is one edit with one place to review.",
+  "seeds": [42, 123, 456, 789, 2026],
+  "count": 5,
+  "role": "The frozen five-seed ensemble. The Mark 4 ablation reuses these unchanged, so its comparison is seed-for-seed against the frozen ensemble rather than against a freshly drawn set.",
+  "provenance": {
+    "first_recorded_in": "configs/baseline_contract.json#/reference/ensemble_seeds",
+    "mirrored_as_a_constant_in": [
+      "scripts/evaluate_mark3_step3_final.py",
+      "scripts/pin_baseline_manifest.py",
+      "scripts/train_mark3_ablation.py",
+      "scripts/aggregate_mark3_step3_multiseed.py",
+      "src/inference/mark3.py"
+    ],
+    "frozen_by": "docs/evaluation.md, Hard gate 2 (Mark 3 architecture, weights, seeds and thresholds are frozen)"
+  },
+  "change_rule": "Changing this list re-freezes Mark 3 and is therefore a new mark, never an edit to the frozen one. No code reads this file yet: the mirrored constants above are what actually execute, so an edit here without matching constant edits is a contradiction and must fail review."
+}

@@ -15,6 +15,10 @@ make guard-test     # == python -m emora.protection --self-test
 `cd`s to the repository root before invoking it, so the working directory is
 the same in a shell, in a sub-shell, and in CI.
 
+Where `make` is unavailable, `python scripts/run_make_targets.py repro` executes
+the **same recipe lines** read out of the Makefile (see the `make` note under
+"Not verified in this environment").
+
 Useful flags:
 
 | Flag | Purpose |
@@ -32,6 +36,22 @@ torch 2.14.0+cu130) using `same_hardware`. The `1e-3` value is a *proposed*
 bound with a written reason in `configs/baseline_contract.json`, not a
 *validated* one. A future reader must not treat a green `shared_hardware_ci`
 run as evidence until such a run has actually been performed and recorded.
+
+## Seeds
+
+`configs/seeds.json` is the single source of truth for the seed set:
+`42, 123, 456, 789, 2026`, status `fixed`. They are the frozen ensemble's seeds,
+first recorded in `configs/baseline_contract.json#/reference/ensemble_seeds` and
+mirrored as a `SEEDS` constant in `src/inference/mark3.py`,
+`scripts/evaluate_mark3_step3_final.py`, `scripts/pin_baseline_manifest.py`,
+`scripts/aggregate_mark3_step3_multiseed.py` and
+`scripts/train_mark3_ablation.py`.
+
+Every training, ablation and calibration document points at that file rather
+than restating the integers, so a future change has one place to review. Nothing
+reads the JSON at runtime — the mirrored constants are what execute — so editing
+one without the other is a contradiction and must fail review. Changing the list
+re-freezes Mark 3 and is a new mark, never an edit to the frozen one.
 
 ## What the harness does
 
@@ -414,9 +434,17 @@ checkout and catch any dependency the rules missed:
 
 See the Step 2 and Step 3 reports. Not exercised on this machine:
 
-- **`make` itself** — not installed, and no WSL. `Makefile present; recipes
-  exercised manually; make not yet executed end-to-end.` Every recipe was run as
-  its literal shell command instead.
+- **`make` itself** — still not installed, and no WSL or Docker. The Makefile
+  has therefore never been executed *by make*; every recipe was run as its
+  literal shell command instead. **Resolution chosen: (b)
+  `scripts/run_make_targets.py`**, which parses the Makefile and runs the recipe
+  lines, expanding only `$(ROOT)` and `$(PYTHON)` and refusing any other
+  `$(...)` rather than guessing an expansion. Verified against `check-eol`
+  (exit `0`) and it lists all six targets, so the file parses and the recipe is
+  the documented command. It is **not** equivalent to make: no pattern rules, no
+  prerequisites, no rebuild logic — none of which this Makefile uses. The
+  alternative, **(a) install make and re-run one cheap target**, is still open
+  and remains the better long-term fix.
 - **CI execution** — no `act`, no hosted CI logs.
 - **Docker / `compose.yaml`** — no `docker`. The `./configs:/configs:ro` mount
   and the `EMORA_MARK3_REPORT_PATH=/configs/mark3_serving_thresholds.json`
