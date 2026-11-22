@@ -15,6 +15,30 @@ cache-equivalence check passes (`docs/evaluation.md`, Hard gate 3;
 arms of the ablation consume cached 768-d vectors. A win here says nothing about
 a path that starts from media.
 
+## Implementation status
+
+The two primary arms are now executable and produce the pre-registered JSON
+(`scripts/train_mark3_ablation.py`): `transformer_2x8_d256` reuses the frozen
+`TemporalFusionMark3` unchanged, and `gru_2x256_mlp2` is a new module
+(`src/models/temporal_fusion_mark3_gru.py`) that swaps only the read head.
+The sensitivity arm (`sensitivity_param_matched`) remains refused by design,
+and `--sensitivity-strategy` is still refused: the shrink-vs-expand choice is
+an open decision and is not made here.
+
+The comparison harness (`scripts/ablate_compare.py`) writes `comparison.json`
+only when all ten primary files are present, and records the verdict
+`inconclusive` (reason `sensitivity arm not run`) when the sensitivity arm has
+not run. A primary-arm win without the sensitivity arm is therefore never
+upgraded to `adopt_gru`.
+
+Pre-flight requirement: run `scripts/ablation_preflight.py` before the first
+training run. Comparison requirement: `scripts/ablate_compare.py` refuses to
+write `comparison.json` unless all ten files are present.
+
+No arm has been run on real data. The table above stays empty and is a format,
+not a result; no metric, margin, per-emotion F1, timing or parameter count
+beyond those already recorded has been produced.
+
 ## Question
 
 `TemporalFusionMark3` ends with a 2-layer, 8-head `TransformerEncoder` over a
