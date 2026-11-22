@@ -61,7 +61,11 @@ jobs:
           # because the full suite imports pandas through monitoring/schema.py,
           # and requirements-ci.txt does not list pandas.
           python -m pip install --upgrade pip
-          pip install -r requirements-ci.txt
+          # mmsdk is not published on PyPI (only in the CMU git repo), and its
+          # setup.py imports pkg_resources, which setuptools >= 81 removed.
+          # Install an older setuptools and build mmsdk without isolation.
+          pip install "setuptools<81" wheel
+          pip install --no-build-isolation -r requirements-ci.txt
           pip install -r requirements-mlops.txt
       - name: Tests
         run: python -m pytest tests -q

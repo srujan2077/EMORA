@@ -1,0 +1,25 @@
+{
+  "arm": "transformer_2x8_d256",
+  "seed": 42,
+  "params": 1580032,
+  "candidate": "split_at_gap",
+  "data": {
+    "path": "data/processed/mark3_temporal/val_windows.pt",
+    "windows": 973
+  },
+  "threshold": 0.5,
+  "epochs_run": 16,
+  "macro_f1": 0.43942699200977614,
+  "micro_f1": 0.515638702133879,
+  "subset_accuracy": 0.21274409044193218,
+  "per_emotion_f1": {
+    "happy": 0.7381342062193126,
+    "sad": 0.43047619047619046,
+    "anger": 0.461839530332681,
+    "surprise": 0.30697674418604654,
+    "disgust": 0.47342995169082125,
+    "fear": 0.22570532915360503
+  },
+  "git_commit": "6a493bd86090cb34f3c7dcaf8a327e5d3e6b134a",
+  "timestamp_utc": "2026-11-22T17:42:58.158740+00:00"
+}

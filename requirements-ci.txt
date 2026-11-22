@@ -8,6 +8,6 @@ torch==2.14.0
 pyyaml==6.0.3
 python-multipart==0.0.20
 mlflow==3.16.1
-mmsdk==1.1.0
+mmsdk @ git+https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK.git@4f2eadcd7e7b9e20e83b868cdad385b41830285c
 transformers==5.17.0
 opencv-python-headless==5.0.0.93

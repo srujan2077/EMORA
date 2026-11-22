@@ -1,0 +1,79 @@
+{
+  "table": [
+    {
+      "arm": "transformer_2x8_d256",
+      "params": 1580032,
+      "per_seed_macro_f1": [
+        0.43942699200977614,
+        0.45494914005862414,
+        0.45085320131606393,
+        0.4484963878578873,
+        0.4616117876404883
+      ],
+      "mean_margin_vs_frozen_0_5": -0.011877264623432027,
+      "worst_per_emotion_f1": 0.25243142770013954,
+      "per_emotion_mean_f1": {
+        "happy": 0.7028192390913116,
+        "sad": 0.4461704952099096,
+        "anger": 0.5024381344620124,
+        "surprise": 0.30065036450445926,
+        "disgust": 0.5018953496915755,
+        "fear": 0.25243142770013954
+      },
+      "mean_subset_accuracy": 0.18725590955806784
+    },
+    {
+      "arm": "gru_2x256_mlp2",
+      "params": 1840640,
+      "per_seed_macro_f1": [
+        0.43527497503087337,
+        0.45124599245184366,
+        0.42868274302220527,
+        0.4410939875033879,
+        0.4393206267139799
+      ],
+      "mean_margin_vs_frozen_0_5": -0.023821101455542004,
+      "worst_per_emotion_f1": 0.23656217354524256,
+      "per_emotion_mean_f1": {
+        "happy": 0.6931409959358047,
+        "sad": 0.4544337045122949,
+        "anger": 0.5073375638682169,
+        "surprise": 0.2627172738277855,
+        "disgust": 0.4805502779774037,
+        "fear": 0.23656217354524256
+      },
+      "mean_subset_accuracy": 0.15950668036998975
+    },
+    {
+      "arm": "sensitivity_param_matched",
+      "params": null,
+      "per_seed_macro_f1": null,
+      "mean_margin_vs_frozen_0_5": null,
+      "worst_per_emotion_f1": null,
+      "per_emotion_mean_f1": null,
+      "mean_subset_accuracy": null
+    }
+  ],
+  "per_seed_margins": [
+    -0.004152016978902773,
+    -0.003703147606780477,
+    -0.022170458293858664,
+    -0.0074024003544994055,
+    -0.022291160926508402
+  ],
+  "worst_per_emotion_f1": {
+    "transformer_2x8_d256": 0.25243142770013954,
+    "gru_2x256_mlp2": 0.23656217354524256
+  },
+  "per_emotion_drops_gru_minus_transformer": {
+    "happy": -0.009678243155506916,
+    "sad": 0.008263209302385333,
+    "anger": 0.004899429406204581,
+    "surprise": -0.037933090676673775,
+    "disgust": -0.02134507171417177,
+    "fear": -0.015869254154896983
+  },
+  "sensitivity_ran": false,
+  "verdict": "keep_transformer",
+  "reason": "primary decision rule not satisfied: not all five seeds won; mean margin -0.011944 < 0.005; per-emotion drop > 0.02 in ['surprise', 'disgust']; subset_accuracy fell"
+}
