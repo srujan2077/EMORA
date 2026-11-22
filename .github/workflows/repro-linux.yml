@@ -1,0 +1,47 @@
+# Purpose: prove two things on a fresh Linux checkout, and nothing else.
+#
+#   PROVES: the `*.py text eol=lf` rule yields LF worktree bytes on Linux, so
+#           the line-ending hazard the local Windows machine keeps producing is
+#           absent where DVC hashes are compared; and that the Python test suite
+#           passes on Linux.
+#   DOES NOT PROVE: that `dvc.lock` hashes recompute on Linux. That needs
+#           `dvc pull` from a configured remote, and no remote exists (see
+#           docs/reproducibility.md). Until that run happens, "platform-stable"
+#           remains an inference, not a measurement.
+#
+# No DVC stage is reproduced here: `checkpoints/` and `data/processed/` are
+# DVC-tracked, gitignored, and absent from a clean clone.
+
+name: repro-linux
+
+on:
+  push:
+    branches: [mark3, main]
+  pull_request:
+
+jobs:
+  lf-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # 3.12, not 3.11: every recorded run in docs/reproducibility.md was
+          # produced under Python 3.12.10, and .github/workflows/backend.yml
+          # already pins 3.12. A different minor version would add a variable
+          # to a workflow whose whole job is to remove one.
+          python-version: "3.12"
+      - name: Install
+        run: |
+          # There is no requirements.txt at the repo root. The two pinned files
+          # that exist are used as-is; no dependency list is invented here.
+          # requirements-mlops.txt is required in addition to requirements-ci.txt
+          # because the full suite imports pandas through monitoring/schema.py,
+          # and requirements-ci.txt does not list pandas.
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+          pip install -r requirements-mlops.txt
+      - name: Assert LF on Linux checkout
+        run: python scripts/check_eol.py
+      - name: Tests
+        run: python -m pytest tests -q
