@@ -22,6 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 TRAIN_WINDOWS = ROOT / "data" / "processed" / "mark3_temporal" / "train_windows.pt"
 TRACKED_TEST_REPORT = ROOT / "reports" / "mark3_step3_final_20261027_151500.json"
 
+# data/processed/ is gitignored and there is no DVC remote, so a clean CI
+# checkout has no test_windows.pt. The two tests below need the real bytes.
+TEST_WINDOWS_PRESENT = TEST_WINDOWS.is_file()
+
 
 def blocked_environment():
     """os.environ with the authorisation variable removed."""
@@ -45,6 +49,10 @@ class SealedSplitGuardTests(unittest.TestCase):
             is_sealed(ROOT / "data" / "processed" / "mark3_temporal" / "val_windows.pt")
         )
 
+    @unittest.skipUnless(
+        TEST_WINDOWS_PRESENT,
+        "sealed test split absent on a clean checkout (no DVC remote configured)",
+    )
     def test_sealed_paths_cover_both_artifacts(self):
         paths = sealed_paths()
         self.assertIn(TEST_WINDOWS.resolve(), {p.resolve() for p in paths})
@@ -63,6 +71,10 @@ class SealedSplitGuardTests(unittest.TestCase):
             with self.assertRaises(SealedSplitError):
                 sealed_open(TRACKED_TEST_REPORT, "r")
 
+    @unittest.skipUnless(
+        TEST_WINDOWS_PRESENT,
+        "sealed test split absent on a clean checkout (no DVC remote configured)",
+    )
     def test_read_is_allowed_with_env_var(self):
         with mock.patch.dict(os.environ, {ENV_VAR: "1"}):
             with sealed_open(TEST_WINDOWS, "rb") as handle:
