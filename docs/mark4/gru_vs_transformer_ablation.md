@@ -203,7 +203,9 @@ not parallelised**, and the reasons are ordinary:
 - **Compute contention.** The ablation is 10 training runs on one single-GPU
 desktop machine. A concurrent decode/extraction job shares that machine and
 slows both tracks, while neither track's verdict depends on the other's
-completion — so there is nothing to gain from overlapping them.
+completion — so there is nothing to gain from overlapping them. This argument is
+about work that consumes the machine; it does not reach the licence request (see
+"The two senses of parallel" below).
 - **Human attention.** Each track ends in a verdict someone has to adjudicate —
 "adopt or keep" here, "pass, or fail and locate the diverging stage" there. Two
 pending verdicts compete for the same review, and the second one gets read
@@ -215,17 +217,74 @@ scripted comparison that emits a small table of per-segment, per-modality
 metrics, not a long experiment, so it would not be buried by anything. The order
 is kept for the two reasons above, not for that one.
 
-**Decision rule for the gate (time-boxed).** If CMU-MOSEI media access — licence
-agreement, a completed download, and segment boundaries (timestamps or word
-alignments) that let a clip be handed to the extractor — is **not confirmed
-within 10 business days** of the decision being taken, default to this ablation
-rather than continue waiting on media.
+**Decision rule for the gate (time-boxed, now dated).** The decision was taken on
+**2026-11-23 (Monday)**. If CMU-MOSEI media access — licence agreement, a
+completed download, and segment boundaries (timestamps or word alignments) that
+let a clip be handed to the extractor — is **not confirmed within 10 business
+days** of that date, the media track stops being the constraint and this ablation
+is the only track that can still move.
 
-The ablation is the fallback **precisely because it is unblocked on cached
-vectors**: it needs no raw media, no extractor parity, and no gate verdict, so it
-can produce a real validation result while the media question stays open.
-Waiting is only worth it while there is a live prospect of media arriving inside
-that window.
+Counting rule, written out so a future reader can recompute the date instead of
+trusting it: count **from and including** the decision date; count only
+Monday–Friday; **no holidays are observed** (see below); the trigger is the
+**10th** such day. The deadline is inclusive — media confirmed on the trigger
+day itself is still inside the window.
+
+| # | Date | Day |
+| --- | --- | --- |
+| 1 | 2026-11-23 | Monday |
+| 2 | 2026-11-24 | Tuesday |
+| 3 | 2026-11-25 | Wednesday |
+| 4 | 2026-11-26 | Thursday |
+| 5 | 2026-11-27 | Friday |
+| 6 | 2026-11-30 | Monday |
+| 7 | 2026-12-01 | Tuesday |
+| 8 | 2026-12-02 | Wednesday |
+| 9 | 2026-12-03 | Thursday |
+| 10 | **2026-12-04** | **Friday** |
+
+**Trigger date: 2026-12-04 (Friday).** The two earlier candidates were wrong, and
+the calendar says why rather than the arithmetic being asserted: the date this
+document was first written, **2026-11-22, was a Sunday**, and the previously
+suggested **2026-12-06 was also a Sunday**. A deadline that lands on a weekend is
+not a working deadline — nobody confirms a licence on a Sunday, and a "10
+business days" rule that returns a Sunday has silently counted something other
+than business days. The window therefore starts on the next business day, Monday
+2026-11-23, and the count is inclusive from there: ten business days ending
+Friday 2026-12-04.
+
+**Holiday convention: none observed — weekends only.** The count above excludes
+Saturdays and Sundays and nothing else. No holiday calendar is imported or
+assumed, because which holidays apply depends on a jurisdiction this document
+does not have. Stating the convention is not pedantry here: **2026-11-26 is US
+Thanksgiving**, so under a US-federal holiday calendar the 10th business day
+would instead be **2026-12-07 (Monday)**. That variant is recorded so the
+convention is visible and a reader in another jurisdiction can adjust it
+deliberately; it is **not** the rule in force, and the rule in force is
+2026-12-04.
+
+**The two senses of "parallel", separated.** The sequencing argument above has
+been read as a blanket prohibition. It never was one:
+
+- **Not parallel: the equivalence check alongside this ablation.** Overlapping
+them muddies attribution — with both in flight, a failing equivalence check
+arrives with no clean point at which the ablation's own result was produced, and
+neither verdict can be read without the other's context. The objection is to
+sharing the machine and the adjudication, not to any concurrency whatsoever.
+- **Parallel, and always was: the CMU-MOSEI licence request and download.** That
+is vendor-wait time — an email, a queue, someone else's approval, a multi-GB
+transfer — and leaving it outstanding consumes no compute and blocks nothing
+here. It should have been started the day the gate was declared BLOCKED.
+**"Don't parallelize" never applied to the licence request.**
+
+**This clock is a checkpoint, not a wait.** Starting the licence request does not
+mean idling until 2026-12-04. The ablation is the **default track and starts
+now**, because it is unblocked on cached vectors and its architecture answer is
+what the streaming read head is waiting on. The trigger date does not decide the
+fallback; it **confirms** it. If media lands inside the window, both tracks are
+available and the sequencing rules above say which gets adjudicated first; if it
+does not, the default was already running and the only thing spent was lead time
+that would have been spent regardless.
 
 What the fallback does **not** do: an ablation result does not discharge Hard
 gate 3 (`docs/evaluation.md`), so streaming stays **BLOCKED** either way. The
