@@ -282,15 +282,26 @@ After the flip: 93 files `i/lf w/lf`, 1 `i/none w/none`, **0 `w/crlf`**;
 `dvc.lock` unmodified. The test suite was run before and after the rewrite and
 returned the same result both times (96 passed, 4 subtests passed, exit 0).
 
-**Operational note, learned the hard way.** `git checkout -- .` reverts
-`.gitattributes` itself along with everything else, silently restoring the old
-rules mid-cleanup. Restore the affected paths explicitly (one path at a time if
-needed), and re-run `git check-attr text eol -- <path>` before trusting an
-expected-delta check. On this machine a bulk `git checkout -- .` restored the
-`.py` files with CRLF even though `check-attr` resolved `eol: lf`, while a
-per-path `git checkout -- <path>` produced LF; the per-path restore is what was
-verified, so reproduce the check rather than assuming the bulk form behaves the
-same.
+**2c. A bulk restore rebuilds the worktree from the index, `.gitattributes`
+included.** `git checkout -- .` and `git restore .` do not mean "put the files
+back the way they were": they write the worktree *from the index*, which means
+an uncommitted edit to `.gitattributes` is silently discarded and the same
+command then re-checks-out every file under the **old** rules. That is not a
+theoretical hazard here — it happened during the `*.py` cleanup and invalidated
+a measurement mid-run: after a bulk `git checkout -- .`, a re-measurement showed
+the `w/crlf` count had risen from 54 to 90 instead of falling, because the new
+`*.py` rule had been reverted by the very command meant to apply it.
+
+Rule: **commit the `.gitattributes` change first, in its own commit, and
+re-check out files in a separate step.** Never mix the two in one session that
+also contains a bulk command.
+
+Bulk and per-path are also not equivalent in practice on this machine: a bulk
+`git checkout -- .` restored the `.py` files with CRLF even where
+`git check-attr` resolved `eol: lf`, while `git checkout -- <path>` run one path
+at a time produced LF. Only the per-path form was verified, so prefer it, and
+re-run `git check-attr text eol -- <path>` plus `git ls-files --eol -- <path>`
+before trusting any "this should now be LF" expectation.
 
 **3. Report bytes are platform-dependent, including the DVC out.** The harness
 writes with `Path.write_text`, so on Windows the recorded out contains CRLF (316
@@ -311,6 +322,28 @@ load; the quieter risk is a *newer* DVC silently rewriting the lock during a
 run, because no version is recorded to compare against. Pin DVC in CI
 (`dvc==3.66.1`) and regenerate the lock deliberately — never as a side effect of
 an unrelated `dvc repro`.
+
+### Local git config (set on this machine, not in the repository)
+
+This clone has `core.autocrlf input` set locally
+(`git config --local core.autocrlf input`), overriding the machine-wide
+`core.autocrlf=true` that produced the traps above.
+
+It is **defense-in-depth, not the fix.** The fix is the `*.py text eol=lf` rule
+(trap 2b): the rule is what makes the working tree match the index. The config
+only changes what a future checkout would do in the case where a rule is
+missing, which is exactly the case that keeps recurring.
+
+It is `input` and deliberately **not** `false`. `input` still normalises
+CRLF→LF on commit for files git considers text, so a CRLF worktree copy cannot
+be committed as CRLF. `false` disables normalisation in both directions: a blob
+containing CRLF would be stored as-is and would then hash differently on a Linux
+checkout, which is trap 1 again with the safety net removed.
+
+The setting lives in `.git/config`, so it is **not captured by any commit** and
+a fresh clone elsewhere does not inherit it. The repository must therefore never
+depend on it; treat a missing `core.autocrlf=input` as a normal state and rely
+on the attribute rules alone.
 
 ## Design note: wiring this into CI (not implemented in this step)
 
