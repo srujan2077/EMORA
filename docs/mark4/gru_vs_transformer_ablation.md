@@ -133,6 +133,32 @@ rule is deliberately hard to satisfy because the *cost* of switching is a full
 re-freeze: a new architecture means new weights, new pins, new recorded metrics,
 and a new mark — see below.
 
+### Sensitivity arm (conditional, NOT run)
+
+The +16.5% parameter excess above is **reported, not controlled**. A primary-arm
+win is therefore confounded by capacity: it is equally consistent with "the GRU
+read head is better" and with "the larger arm had more parameters". Nothing in
+the primary protocol separates those two explanations.
+
+A parameter-matched arm is therefore **conditional, and has not been run**:
+
+- It runs **only if** the primary arm clears the pre-registered decision rule
+  above (all five seeds, margin ≥ 0.005, no per-emotion regression > 0.02).
+- Two candidate shapes, both untested: shrink the GRU arm toward the encoder's
+  1,580,032 (fewer or smaller per-step MLPs, or a narrower hidden size), or
+  enlarge the attention arm to the GRU arm's 1,840,640. Exact parity is not
+  guaranteed reachable within these families; whatever mismatch remains is
+  reported next to the result, exactly as the +16.5% is reported here.
+- It re-runs **both** arms at the matched size — same data, same five seeds, same
+  `0.5` thresholds, same decision rule. It is the same hypothesis with the
+  confounder removed, not a new one.
+
+**A primary-arm win without the sensitivity arm is not sufficient to adopt the
+GRU for the streaming design** (`docs/mark4/streaming_design_b.md`). The decision
+rule above is unchanged; this subsection only states what else must be true
+before its verdict can be acted on. If the primary arm fails, the sensitivity arm
+is not run — a failed arm has nothing to de-confound.
+
 ## If the GRU wins
 
 Adopting it produces a **different model**, not a variant of Mark 3. Mark 3's
@@ -166,3 +192,41 @@ one run is **not measured in this environment**; the only recorded timings here
 are inference-side (5 batch runs, 33.01/18.34/24.18/20.24/27.72 s wall-clock for
 verification + load + inference over 973 windows). Do not state a training
 budget until one run is timed.
+
+## Sequencing against the equivalence gate, and the next decision point
+
+Two tracks are open: the cache-equivalence check
+(`docs/mark4/feature_extractor_equivalence_plan.md`, **BLOCKED** on absent raw
+media) and this ablation (unblocked on cached vectors). They are **sequenced,
+not parallelised**, and the reasons are ordinary:
+
+- **Compute contention.** The ablation is 10 training runs on one single-GPU
+desktop machine. A concurrent decode/extraction job shares that machine and
+slows both tracks, while neither track's verdict depends on the other's
+completion — so there is nothing to gain from overlapping them.
+- **Human attention.** Each track ends in a verdict someone has to adjudicate —
+"adopt or keep" here, "pass, or fail and locate the diverging stage" there. Two
+pending verdicts compete for the same review, and the second one gets read
+against the first one's half-remembered context.
+
+An earlier and weaker justification — that the equivalence verdict would be
+*buried under a week of training* — is **withdrawn**: the equivalence check is a
+scripted comparison that emits a small table of per-segment, per-modality
+metrics, not a long experiment, so it would not be buried by anything. The order
+is kept for the two reasons above, not for that one.
+
+**Decision rule for the gate (time-boxed).** If CMU-MOSEI media access — licence
+agreement, a completed download, and segment boundaries (timestamps or word
+alignments) that let a clip be handed to the extractor — is **not confirmed
+within 10 business days** of the decision being taken, default to this ablation
+rather than continue waiting on media.
+
+The ablation is the fallback **precisely because it is unblocked on cached
+vectors**: it needs no raw media, no extractor parity, and no gate verdict, so it
+can produce a real validation result while the media question stays open.
+Waiting is only worth it while there is a live prospect of media arriving inside
+that window.
+
+What the fallback does **not** do: an ablation result does not discharge Hard
+gate 3 (`docs/evaluation.md`), so streaming stays **BLOCKED** either way. The
+fallback buys an architecture answer, not permission.

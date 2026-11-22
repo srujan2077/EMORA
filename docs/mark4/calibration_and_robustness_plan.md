@@ -39,6 +39,16 @@ emotion and macro Brier, plus the reliability diagram data (bin count, mean
 confidence, empirical frequency) so the curve can be inspected rather than
 summarised.
 
+**Primacy.** **Brier is the primary calibration number** in this plan. It is a
+proper scoring rule, computed per window, and its value does not depend on a
+binning choice. **ECE (15 bins) is a reported sanity check, and its value is
+bin-sensitive** — 15 equal-width bins over 973 windows leaves some bins sparsely
+populated, so ECE can move materially with the bin count and bin edges while the
+model's probabilities are unchanged. ECE is kept because a reliability diagram
+needs a binned summary and because it is the conventional number readers expect;
+it is not kept as the figure a decision turns on. Where the two disagree, Brier
+governs and ECE is reported next to its bin definition.
+
 **Protocol.** Five-seed ensemble probabilities on all 973 validation windows at
 `0.5`, exactly as `emora/eval/baseline.py` computes them. No fitting, no
 reweighting. Report per emotion, because a 6-way macro average can hide one
