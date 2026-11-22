@@ -84,6 +84,35 @@ be published next to the frozen `0.5` values. The frozen thresholds in
 `configs/mark3_serving_thresholds.json` are **not edited**: tuned thresholds are
 a separate, reported configuration.
 
+### The carve is a committed artifact, not a runtime seed
+
+"50/50 by video with a fixed, seeded assignment" is only meaningful if the
+assignment is *the same* on every run that reports against it. A seed consulted
+at runtime is not enough: the same seed over a different window list, a different
+file version, or a different shuffle implementation produces a different carve
+while looking identical in the log. So:
+
+- The carve is **one committed file**, `configs/calibration_split.json`,
+  validated against `configs/calibration_split.schema.json`
+  (`{ "seed": <int>, "source": "data/processed/mark3_temporal/val_windows.pt",
+  "fit": [<video_id>, …], "eval": [<video_id>, …] }`).
+- It is generated **once** from a fixed seed over the video IDs in
+  `val_windows.pt`, committed, and read by every calibration run. Nothing
+  re-draws it at runtime.
+- **Changing it is a new commit with a stated reason.** Re-drawing the carve
+  because a fit looked bad is a protocol change, and the numbers either side are
+  not comparable.
+- `fit` and `eval` are disjoint video-ID sets; a window belongs to the half its
+  video belongs to, which is the whole point of carving by video rather than by
+  window.
+
+**Status: PENDING DATA — the file does not exist.** `val_windows.pt` is
+DVC-tracked and absent from this checkout, so its 171 video IDs are not available
+here and no split can be drawn. Nothing is generated and no video ID is invented:
+a fabricated carve is worse than a missing one, because it is indistinguishable
+from a real one once committed. The schema exists now so the artifact lands in a
+reviewed shape; the fitting steps above stay blocked until it does.
+
 **Proceed/stop.** Keep the temperature if ECE falls on the held-out half (B) with
 no more than **0.01** macro-F1 loss (proposed). Stop and keep `0.5` if the gain
 exists only on the fit half (A) — that is overfitting, and at 973 windows it is
