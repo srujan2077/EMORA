@@ -1,14 +1,24 @@
+# Keep the ACR build context to source + requirements only.
 .git
+.github
 .venv
-__pycache__
+venv
+**/__pycache__
 *.py[cod]
+.pytest_cache
+
+# Large local artifacts are runtime mounts, never build inputs.
 data
 checkpoints
+reports
+outputs
+artifacts
 mlruns
 mlflow.db
-audit-results
-monitoring/reports
-frontend/node_modules
-frontend/dist
-*.log
-.env
+.dvc/cache
+.dvc/tmp
+
+frontend
+node_modules
+docs
+tests
