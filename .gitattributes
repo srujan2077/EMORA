@@ -9,12 +9,17 @@ reports/repro/*.json text eol=lf
 # conversion or textual diffing on them.
 *.pt binary
 
-# DVC dependency files: git's blobs are already LF, but core.autocrlf=true
-# rewrote the working-tree copies to CRLF, so DVC recorded CRLF byte hashes in
-# dvc.lock and a Linux checkout would report them modified. Pinning these four
-# to LF makes the working tree match the index, so the lock is platform-stable.
-# Content is unchanged by these rules; only line endings are.
+# Every Python file is pinned to LF, not just today's DVC dependencies.
+#
+# The narrow per-file rules this replaces were correct but fragile: they fixed
+# the four files that happened to be DVC deps in Step 3 and left the class open,
+# so the next .py added as a dependency would silently hash CRLF on Windows and
+# LF on Linux. With core.autocrlf=true the index blob is already LF for every
+# .py file; the CRLF exists only in the working tree, which is what DVC reads.
+# Pinning by extension makes the working tree match the index, so any .py file
+# used as a DVC dependency hashes the same on both platforms.
+*.py text eol=lf
+
+# The pin is JSON, not Python, so the *.py rule does not reach it. It is a DVC
+# dependency and the sealed test-split anchor, so it needs its own pin.
 audit-results/baseline_pin/mark3_baseline_pin.json text eol=lf
-scripts/evaluate_mark3_step3_final.py text eol=lf
-scripts/train_mark3_step3_controlled.py text eol=lf
-src/models/temporal_fusion_mark3.py text eol=lf

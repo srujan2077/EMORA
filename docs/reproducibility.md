@@ -169,17 +169,18 @@ original bytes (`md5 4a1ed894287d48c806734b9b895e1b6f`, 3051 bytes).
 **Diagnosis rule:** if `dvc status` calls a dependency modified but `git diff`
 shows nothing, check line endings before believing it.
 
-**2. `.gitattributes` covers the DVC dependencies that were actually rewritten.**
-It declares six rules:
+**2. `.gitattributes` covers DVC dependencies by class, not by file.**
+It declares four rules:
 
 ```text
 reports/repro/*.json text eol=lf
 *.pt binary
+*.py text eol=lf
 audit-results/baseline_pin/mark3_baseline_pin.json text eol=lf
-scripts/evaluate_mark3_step3_final.py text eol=lf
-scripts/train_mark3_step3_controlled.py text eol=lf
-src/models/temporal_fusion_mark3.py text eol=lf
 ```
+
+(The four `*.py` rules that preceded `*.py text eol=lf` are history; see
+trap 2b for why they were replaced.)
 
 What those do: a reproduction report that is ever committed (or force-added)
 normalises to LF in the index — verified locally by force-adding a CRLF probe:
@@ -212,9 +213,9 @@ audit-results/baseline_pin/mark3_baseline_pin.json
 They are now normalised. Note what `git add --renormalize` does and does not do:
 those four files were **already LF in the index** (`i/lf w/crlf`) — the CRLF
 existed only in the working tree, where `core.autocrlf=true` had rewritten it on
-checkout. Renormalizing therefore staged nothing at all. The fix was to add the
-four `eol=lf` rules above and re-check out the files, which made the working
-tree LF (`i/lf w/lf`). Content did not change: the HEAD blob SHAs were identical
+checkout. Renormalizing therefore staged nothing at all. The fix was to add four
+per-file `eol=lf` rules and re-check out the files, which made the working
+tree LF (`i/lf w/lf`). Those rules were later generalised to `*.py` (trap 2b). Content did not change: the HEAD blob SHAs were identical
 before and after (`fbaea4c6…`, `b3ad7ef8…`, `5410bd43…`, `42a5c5ff…`) and
 `git diff HEAD` over those paths was empty. Only line endings moved — sizes fell
 by exactly one byte per CRLF (15,720→15,304, 16,438→16,033, 8,496→8,247,
@@ -229,6 +230,67 @@ the rewrite: it still parses as JSON and still contains the pinned anchor
 not a measurement.** No Linux checkout exists here (no Docker, no WSL), so the
 claim is: *the index and working tree now agree, therefore a Linux checkout
 receives LF and recomputes the same md5s.* The final proof is the first CI run.
+
+**2b. The narrow rules were correct but fragile; `*.py` is the actual fix.**
+The four per-file rules in trap 2a fixed exactly the four dependencies that had
+already been recorded with CRLF hashes. They did not fix the *class* of bug: any
+`.py` file added to `dvc.yaml` later would be checked out CRLF on this machine
+(`core.autocrlf=true`) and hash differently on Linux, and nothing would warn
+anyone until a runner reported a "modified" dependency. A rule that has to be
+re-derived per dependency is a rule that will be forgotten once.
+
+The general rule `*.py text eol=lf` replaces all four. The narrow rules were
+removed rather than kept alongside it, because a surviving narrow rule can mask
+a failure of the broad one — the pinned file would stay `w/lf` even if the
+`*.py` rule were wrong. The pin JSON is not `.py`, so it keeps its own rule.
+
+The flip rewrote **56 files** in the working tree (measured with
+`git ls-files --eol -- '*.py'`: 56 `i/lf w/crlf`, 36 `i/lf w/lf`, 1 `i/lf
+w/mixed`, 1 `i/none w/none`). Like trap 2a, this was **invisible to `git diff`**:
+the index was already LF, so only the working-tree bytes moved. That is why the
+proof here is blob identity, not a diff:
+
+- all 56 working-tree copies were deleted and re-checked-out one path at a time;
+  every one hashed to the **same blob SHA** as before the flip;
+- `git diff` and `git diff --cached` over `*.py` are both empty, and every
+  working-tree `.py` hashes to its index blob (94/94);
+- the four pinned deps are byte-identical (`42a5c5ff…`, `fbaea4c6…`,
+  `b3ad7ef8…`, `5410bd43…`), sizes unchanged, and the pin still parses with the
+  sealed anchor `b376f40c…5593` present.
+
+**No dependency was already platform-dependent, so `dvc.lock` did not change.**
+Every path listed in `dvc.yaml` and every path with a hash in `dvc.lock` was
+intersected against the 56: the intersection is **empty**. That includes the
+`emora` directory dep, whose seven files were already `i/lf w/lf`. So the lock
+was correct before this change and is correct after it — the flip removes the
+*latent* hazard for future deps, it does not repair a current hash.
+
+The two rows that were not plain `i/lf w/crlf` are now explained rather than
+left dangling:
+
+- `scripts/aggregate_mark3_step3_multiseed.py` was `i/lf w/mixed` (mixed line
+  endings, an editor artifact). Re-checkout made it `w/lf`; blob `1ead6fb6…`
+  unchanged.
+- `api/__init__.py` is `i/none w/none` because it is a **0-byte file** (blob
+  `e69de29b…`, the canonical empty blob), not because it is missing from the
+  index. `git ls-files --stage` reports mode `100644` with that blob, and
+  `i/none` is simply how git classifies content with no line endings to detect.
+  Nothing to convert, nothing to verify beyond the unchanged empty blob.
+
+After the flip: 93 files `i/lf w/lf`, 1 `i/none w/none`, **0 `w/crlf`**;
+`dvc status` still reports `Data and pipelines are up to date.` with
+`dvc.lock` unmodified. The test suite was run before and after the rewrite and
+returned the same result both times (96 passed, 4 subtests passed, exit 0).
+
+**Operational note, learned the hard way.** `git checkout -- .` reverts
+`.gitattributes` itself along with everything else, silently restoring the old
+rules mid-cleanup. Restore the affected paths explicitly (one path at a time if
+needed), and re-run `git check-attr text eol -- <path>` before trusting an
+expected-delta check. On this machine a bulk `git checkout -- .` restored the
+`.py` files with CRLF even though `check-attr` resolved `eol: lf`, while a
+per-path `git checkout -- <path>` produced LF; the per-path restore is what was
+verified, so reproduce the check rather than assuming the bulk form behaves the
+same.
 
 **3. Report bytes are platform-dependent, including the DVC out.** The harness
 writes with `Path.write_text`, so on Windows the recorded out contains CRLF (316
@@ -298,6 +360,11 @@ checkout and catch any dependency the rules missed:
 - [ ] If only the out `reports/repro/mark3_baseline_repro.json` is flagged,
       confirm it is the CRLF/timestamp artifact (trap 3) by comparing hashes,
       then regenerate the lock deliberately.
+- [ ] **Before a new file becomes a DVC dependency**, run
+      `git ls-files --eol -- <path>` and require `w/lf` *before* the first
+      `dvc repro` / `dvc commit`. A `w/crlf` here means the working-tree bytes
+      differ from what a Linux runner will hash, and the lock will be
+      platform-dependent again (trap 1, trap 2b).
 - [ ] Record which tolerance profile the runner used in the workflow log; the
       JSON report carries it too.
 
@@ -315,11 +382,11 @@ See the Step 2 and Step 3 reports. Not exercised on this machine:
 - **DVC remote end-to-end** — no remote configured at all.
 - **The `shared_hardware_ci` tolerance profile** — never run; see above.
 - **`.gitattributes` on a real Linux checkout** — neither Docker nor WSL is
-  available, so **fix applied locally; not verified on a Linux checkout.** The
-  four normalised deps now read `i/lf w/lf` here and their `dvc.lock` md5s were
-  re-recorded from LF bytes, which makes the lock platform-stable by
-  construction — but the first Linux `dvc status` is still the proof, and it has
-  not run.
+  available, so **fix applied locally; not verified on a Linux checkout.** All
+  94 tracked `.py` files now read `w/lf` here (trap 2b) and the four normalised
+  deps' `dvc.lock` md5s were recorded from LF bytes, which makes the lock
+  platform-stable by construction — but the first Linux `dvc status` is still
+  the proof, and it has not run.
 - **Real Evidently drift on real data** — `scripts/evidently_real_drift.py` is
   delivered but has not been executed against the cached window artifacts.
 - **Raw-media inference** — `data/raw/` is empty; see
