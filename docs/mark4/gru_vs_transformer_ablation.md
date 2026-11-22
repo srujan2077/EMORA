@@ -169,6 +169,105 @@ rule above is unchanged; this subsection only states what else must be true
 before its verdict can be acted on. If the primary arm fails, the sensitivity arm
 is not run — a failed arm has nothing to de-confound.
 
+### Sensitivity arm: seeds, report format and schema (pre-registered)
+
+The seed set, the reported shape and the output schema are fixed **here, before
+any ablation number exists**, so that none of them can be chosen after seeing a
+result.
+
+**Seeds: already fixed, not open.** The five are `42, 123, 456, 789, 2026` — the
+frozen ensemble's seeds, recorded in `configs/baseline_contract.json`
+(`reference.ensemble_seeds`) and carried as `SEEDS` by
+`scripts/evaluate_mark3_step3_final.py`, `scripts/pin_baseline_manifest.py`,
+`src/inference/mark3.py` and `scripts/train_mark3_ablation.py`. The ablation
+reuses them rather than introducing a set of its own; the sensitivity arm re-runs
+**both** arms on the same five, so the comparison is seed-for-seed and a per-seed
+sign flip cannot be averaged away.
+
+**Report format.** Three rows, one per arm, always reported together. The
+sensitivity row is reported *alongside* the primary arms — never instead of them,
+and never as the only row when the primary comparison is the headline:
+
+| Arm | params | per-seed `macro_f1` (42 / 123 / 456 / 789 / 2026) | mean margin vs frozen 0.5 | worst per-emotion F1 |
+| --- | --- | --- | --- | --- |
+| `transformer_2x8_d256` | | | | |
+| `gru_2x256_mlp2` | | | | |
+| `sensitivity_param_matched` | | | | |
+
+(The table is empty because no arm has been run. It is a format, not a
+result — filling it is the ablation's job, and a filled cell must cite the
+per-seed JSON below.)
+
+Column definitions, fixed now:
+
+- **params** — `sum(p.numel())` of the arm's read head, measured on the
+  instantiated module exactly as in the capacity table above. Not a target and
+  not an estimate: if the sensitivity arm cannot reach parity, the row's `params`
+  shows the mismatch that remains.
+- **per-seed `macro_f1`** — one value per seed, all five listed. A mean never
+  replaces the list; the decision rule's first clause is about signs, which a
+  mean destroys.
+- **mean margin vs frozen 0.5** — the mean over the five seeds of
+  `macro_f1(arm, seed) − 0.4629447664`, where the reference is the *recorded*
+  validation `macro_f1` of the frozen five-seed ensemble at fixed `0.5`
+  thresholds (`configs/baseline_contract.json`, MLflow run
+  `a4e76034035844d2b0d0cb89458b94b2`). The reference is a fixed recorded number,
+  not a re-run, so the margin is comparable across arms but is not itself a new
+  measurement of the frozen model.
+- **worst per-emotion F1** — the minimum, over the six emotions (`happy`, `sad`,
+  `anger`, `surprise`, `disgust`, `fear`; `configs/mark3_serving_thresholds.json`),
+  of the five-seed mean per-emotion F1. It is a summary for the reader only: the
+  decision rule's "no per-emotion drop > 0.02" clause is checked on per-seed
+  values, not on this minimum.
+
+**Output artifacts and the schema the comparison consumes.** When the arms are
+enabled, `scripts/train_mark3_ablation.py` writes one file per (arm, seed) at
+
+```text
+reports/mark4/ablation/<arm>/seed_<seed>.json
+```
+
+and writes `reports/mark4/ablation/comparison.json` only after all five seeds of
+every reported arm exist. `reports/mark4/` is not in `.gitignore` (unlike
+`reports/repro/`), so the per-seed files are **committed** as the record and are
+not DVC-tracked: they are small JSON, and the point is that they are readable in
+the diff next to the commit that produced them.
+
+Per-seed file keys — `<...>` marks a type, never a value:
+
+```json
+{
+  "arm": "<arm identifier>",
+  "seed": "<int>",
+  "params": "<int>",
+  "candidate": "<split_at_gap | metadata_aware>",
+  "data": {"path": "data/processed/mark3_temporal/val_windows.pt", "windows": "<int>"},
+  "threshold": 0.5,
+  "epochs_run": "<int>",
+  "macro_f1": "<float>",
+  "micro_f1": "<float>",
+  "subset_accuracy": "<float>",
+  "per_emotion_f1": {"happy": "<float>", "sad": "<float>", "anger": "<float>", "surprise": "<float>", "disgust": "<float>", "fear": "<float>"},
+  "git_commit": "<sha of the tree that ran>",
+  "timestamp_utc": "<ISO-8601 UTC>"
+}
+```
+
+The comparison consumes exactly five keys from each file — `params`,
+`macro_f1`, `per_emotion_f1`, `subset_accuracy` and `seed` — and nothing else.
+The remaining keys exist for attribution (which tree ran, on which candidate, for
+how many epochs), so a surprising number can be traced without re-running
+anything. `threshold` is fixed at `0.5` and is written down so a file cannot be
+read under a different decision rule than it was produced under.
+
+**Epistemic state, written before data arrives.** If the primary arm wins and the
+sensitivity arm has not run, the result **neither adopts nor rejects the GRU**:
+it leaves the question open, because architecture and capacity are still
+confounded, and the streaming design's read-head choice stays **blocked on the
+sensitivity result**. "Won, but un-deconfounded" is not a verdict to act on, and
+it is not a reason to skip the arm — it is the exact situation the arm exists
+for.
+
 ## If the GRU wins
 
 Adopting it produces a **different model**, not a variant of Mark 3. Mark 3's
