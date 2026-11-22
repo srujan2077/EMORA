@@ -380,6 +380,15 @@ The line-ending trap is now fixed at the source (trap 2a), but a fix that is onl
 asserted locally is not proven. These checks confirm the fix on the first Linux
 checkout and catch any dependency the rules missed:
 
+- [ ] **Unconditionally, before every commit and in CI**, run
+      `make check-eol` (or its literal command `python scripts/check_eol.py`
+      where `make` is not installed). It exits non-zero if any tracked `*.py`
+      file in the worktree is `w/crlf` or `w/mixed`, and prints the offending
+      paths. This one is **not** dependency-scoped like the item further down:
+      a bulk restore can break every `.py` file at once (trap 2c), and the
+      failure is invisible to `git diff` because the index bytes never moved
+      (trap 2a). Verified in both directions: exit `1` on a CRLF worktree copy
+      of `api/config.py` (blob unchanged), exit `0` after a per-path restore.
 - [ ] Pin DVC to `3.66.1` (the series that wrote the lock — it records no
       version itself).
 - [ ] On the **first Linux checkout**, run `dvc status` and require

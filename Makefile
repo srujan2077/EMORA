@@ -15,7 +15,7 @@ endif
 
 PYTHON ?= $(if $(wildcard $(ROOT)/$(VENV_PYTHON)),$(ROOT)/$(VENV_PYTHON),python)
 
-.PHONY: help repro guard-test dvc-status tests
+.PHONY: help repro guard-test dvc-status tests check-eol
 
 help:
 	@echo "make repro       - reproduce the frozen Mark 3 validation baseline (validation-only)"
@@ -34,3 +34,6 @@ dvc-status:
 
 tests:
 	cd "$(ROOT)" && $(PYTHON) -m pytest tests -q --no-header -p no:cacheprovider
+
+check-eol:
+	python scripts/check_eol.py
