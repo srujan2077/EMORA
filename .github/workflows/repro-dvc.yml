@@ -18,6 +18,12 @@
 
 name: repro-dvc
 
+# Manual-only while the remote remains undecided: a workflow file with no `on:`
+# is rejected by GitHub as invalid on every push. `workflow_dispatch` keeps it
+# off push/PR (still a disabled stub) while making the file valid.
+on:
+  workflow_dispatch:
+
 jobs:
   dvc-status:
     runs-on: ubuntu-latest

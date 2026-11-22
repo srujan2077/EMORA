@@ -41,6 +41,14 @@ def _make_windows(path: Path, n: int, video_prefix: str) -> None:
 EMOTIONS = ["happy", "sad", "anger", "surprise", "disgust", "fear"]
 
 
+def _snapshot(root: Path) -> set[Path]:
+    """Files currently under ``root``; the directory may legitimately exist
+    because the real Mark 4 ablation results are committed there."""
+    if not root.exists():
+        return set()
+    return {p for p in root.rglob("*") if p.is_file()}
+
+
 @pytest.mark.skipif(torch is None, reason="torch unavailable")
 def test_ablation_smoke_both_primary_arms(tmp_path):
     data_dir = tmp_path / "data" / "mark3_temporal"
@@ -49,6 +57,8 @@ def test_ablation_smoke_both_primary_arms(tmp_path):
 
     env = dict(os.environ)
     env["CUDA_VISIBLE_DEVICES"] = ""
+
+    reports_before = _snapshot(REPORTS_MARK4)
 
     for arm in ("transformer_2x8_d256", "gru_2x256_mlp2"):
         out_dir = tmp_path / "out" / arm
@@ -95,4 +105,6 @@ def test_ablation_smoke_both_primary_arms(tmp_path):
         # Value-agnostic: no assertion on macro_f1 magnitude.
 
     # outputs went to tmp_path, not reports/mark4/
-        assert not REPORTS_MARK4.exists(), "smoke run wrote under reports/mark4/"
+        assert _snapshot(REPORTS_MARK4) == reports_before, (
+            "smoke run wrote under reports/mark4/"
+        )
