@@ -1,0 +1,43 @@
+# PENDING a DVC remote decision. This workflow is committed DISABLED: it has no
+# `on:` trigger, so it does not run (and fail) on every push until a remote
+# exists. To enable it, uncomment the `on:` block below and add the three
+# secrets (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION) in the
+# repository settings. Until then, every "platform-stable" claim in
+# docs/reproducibility.md remains inference, not measurement.
+#
+# on:
+#   push:
+#     branches: [mark3, main]
+#   pull_request:
+#
+# The job's whole point is the final `dvc status` line: prove that LF bytes on a
+# fresh Linux clone reproduce the same dvc.lock hashes. `dvc pull` needs a
+# configured remote, which does not exist yet (see docs/reproducibility.md).
+# The s3 extra below must match the eventual remote type — an SSH remote needs
+# no extra, so annotate and adjust before enabling.
+
+name: repro-dvc
+
+jobs:
+  dvc-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dvc
+        run: |
+          # The extra must match the eventual remote type. SSH needs no extra.
+          python -m pip install --upgrade pip
+          pip install "dvc[s3]"
+      - name: Pull data
+        run: |
+          # Uncomment and provide the three secrets once a remote is configured.
+          # export AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
+          # export AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          # export AWS_REGION=${{ secrets.AWS_REGION }}
+          # dvc pull
+          echo "dvc pull skipped: no remote configured"
+      - name: DVC status
+        run: dvc status
