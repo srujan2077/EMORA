@@ -153,6 +153,16 @@ A parameter-matched arm is therefore **conditional, and has not been run**:
   `0.5` thresholds, same decision rule. It is the same hypothesis with the
   confounder removed, not a new one.
 
+**Open decision, deliberately not made.** Which direction the matched arm takes —
+shrink the GRU toward 1,580,032, or enlarge the attention arm to 1,840,640 — is
+**undecided**, and it stays undecided until the primary arm has a verdict. It is
+not chosen by this document, by the harness defaults, or by a code comment
+anywhere: the scaffold (`scripts/train_mark3_ablation.py`) names the arm
+`sensitivity_param_matched`, exposes both candidate strategies as placeholders,
+and refuses to run either. Choosing the direction now would mean choosing while
+the capacity confounder is still unmeasured, which is the situation the arm
+exists to correct.
+
 **A primary-arm win without the sensitivity arm is not sufficient to adopt the
 GRU for the streaming design** (`docs/mark4/streaming_design_b.md`). The decision
 rule above is unchanged; this subsection only states what else must be true
