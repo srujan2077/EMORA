@@ -5,18 +5,37 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train_mark3_ablation.py"
 
 
-@pytest.mark.parametrize("arm", ["transformer_2x8_d256", "gru_2x256_mlp2",
-                                 "sensitivity_param_matched"])
-def test_every_arm_refuses(arm, tmp_path):
-    # --output-dir is a required argument on the scaffold's surface, so it must
-    # be supplied even for a run that is expected to refuse. Without it argparse
-    # exits 2 with "the following arguments are required: --output-dir" and the
-    # refusal branch is never reached - a passing exit code for the wrong reason.
-    p = subprocess.run([sys.executable, str(SCRIPT), "--arm", arm,
+@pytest.mark.parametrize("arm", ["transformer_2x8_d256", "gru_2x256_mlp2"])
+def test_primary_arm_fails_cleanly_on_absent_data(arm, tmp_path):
+    # Primary arms no longer refuse: they run, but fail cleanly when the
+    # validation windows are absent (the only state a clean clone is in).
+    absent = tmp_path / "does_not_exist" / "val_windows.pt"
+    out_dir = tmp_path / "out"
+    p = subprocess.run(
+        [sys.executable, str(SCRIPT), "--arm", arm,
+         "--val-windows", str(absent),
+         "--output-dir", str(out_dir)],
+        capture_output=True, text=True,
+    )
+    assert p.returncode != 0, f"{arm} did not fail: {p.stdout}{p.stderr}"
+    combined = (p.stdout + p.stderr).lower()
+    assert "val_windows.pt absent" in combined, (
+        f"{arm} missing absence message: {p.stdout}{p.stderr}"
+    )
+    # Nothing may be written under the output dir on the absence path.
+    assert not out_dir.exists() or not any(out_dir.iterdir()), (
+        f"{arm} wrote under {out_dir}: {list(out_dir.iterdir()) if out_dir.exists() else []}"
+    )
+
+
+def test_sensitivity_arm_refuses(tmp_path):
+    p = subprocess.run([sys.executable, str(SCRIPT), "--arm",
+                        "sensitivity_param_matched",
                         "--output-dir", str(tmp_path)],
                        capture_output=True, text=True)
-    assert p.returncode == 2, f"{arm} did not refuse: {p.stdout}{p.stderr}"
+    assert p.returncode == 2, f"sensitivity did not refuse: {p.stdout}{p.stderr}"
     assert "not enabled" in (p.stdout + p.stderr).lower()
+    assert "conditional and not enabled" in (p.stdout + p.stderr).lower()
 
 
 def test_sensitivity_strategy_refuses(tmp_path):
@@ -29,6 +48,15 @@ def test_sensitivity_strategy_refuses(tmp_path):
     assert "not a decision" in (p.stdout + p.stderr).lower()
 
 
-def test_scaffold_never_imports_torch():
+def test_scaffold_never_imports_torch_at_module_scope():
     src = SCRIPT.read_text()
-    assert "import torch" not in src and "from torch" not in src
+    # Torch may be imported inside functions (lazy), but never at module scope.
+    for line in src.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        # Only top-level (unindented) statements count as module scope.
+        if line[:1].isspace():
+            continue
+        assert "import torch" not in stripped, f"module-scope torch import: {line}"
+        assert "from torch" not in stripped, f"module-scope torch import: {line}"
