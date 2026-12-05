@@ -128,7 +128,3 @@ and virtual environments are not committed. See
 - [Raw inference reference](docs/mark3_inference.md)
 - [Controlled experiment protocol](docs/mark3_step3_controlled_experiment_protocol.md)
 
-## License
-
-No license file is currently present. Licensing is pending a project-owner
-decision.
