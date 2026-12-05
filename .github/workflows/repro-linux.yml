@@ -1,0 +1,71 @@
+# Purpose: prove two things on a fresh Linux checkout, and nothing else.
+#
+#   PROVES: the `*.py text eol=lf` rule yields LF worktree bytes on Linux, so
+#           the line-ending hazard the local Windows machine keeps producing is
+#           absent where DVC hashes are compared; and that the Python test suite
+#           passes on Linux.
+#   DOES NOT PROVE: that `dvc.lock` hashes recompute on Linux. That needs
+#           `dvc pull` from a configured remote, and no remote exists (see
+#           docs/reproducibility.md). Until that run happens, "platform-stable"
+#           remains an inference, not a measurement.
+#
+# No DVC stage is reproduced here: `checkpoints/` and `data/processed/` are
+# DVC-tracked, gitignored, and absent from a clean clone.
+#
+# The two proofs are split into two jobs that run in parallel, with no `needs:`
+# between them. `lf-check` is a dependency-free gate: it installs nothing and
+# needs only git plus the Python standard library, so it is fast and
+# deterministic. It must pass before the suite result is trusted — a green
+# suite says nothing if the LF rule is not doing its job on this platform. But
+# the two are reported independently, so a failed ML install (requirements-mlops.txt
+# pins mmsdk==1.1.0 against torch==2.14.0, a combination never verified here)
+# cannot suppress the LF signal, and a red LF check cannot hide a red install.
+
+name: repro-linux
+
+on:
+  push:
+    branches: [mark3, main]
+  pull_request:
+
+jobs:
+  # Dependency-free: checkout, interpreter, run. No pip, no -r files, no cache.
+  lf-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # Same 3.12 as the tests job, for consistency rather than need; the
+          # check itself uses only the standard library.
+          python-version: "3.12"
+      - name: Assert LF on Linux checkout
+        run: python scripts/check_eol.py
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # 3.12, not 3.11: every recorded run in docs/reproducibility.md was
+          # produced under Python 3.12.10, and .github/workflows/backend.yml
+          # already pins 3.12. A different minor version would add a variable
+          # to a workflow whose whole job is to remove one.
+          python-version: "3.12"
+      - name: Install
+        run: |
+          # There is no requirements.txt at the repo root. The two pinned files
+          # that exist are used as-is; no dependency list is invented here.
+          # requirements-mlops.txt is required in addition to requirements-ci.txt
+          # because the full suite imports pandas through monitoring/schema.py,
+          # and requirements-ci.txt does not list pandas.
+          python -m pip install --upgrade pip
+          # mmsdk is not published on PyPI (only in the CMU git repo), and its
+          # setup.py imports pkg_resources, which setuptools >= 81 removed.
+          # Install an older setuptools and build mmsdk without isolation.
+          pip install "setuptools<81" wheel
+          pip install --no-build-isolation -r requirements-ci.txt
+          pip install -r requirements-mlops.txt
+      - name: Tests
+        run: python -m pytest tests -q

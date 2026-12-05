@@ -50,3 +50,18 @@ frontend/.env.*
 # Mark 3 experiment outputs
 outputs/
 artifacts/
+
+# MLOps local state and reports
+.dvc/cache/
+.dvc/tmp/
+monitoring/reports/
+reports/repro/
+reports/drift/
+audit-results/validation_artifact_manifest.json
+
+# Pytest cache
+.pytest_cache/
+
+# Legacy backup clutter (redundant pre-refactor copies)
+scripts/*.pre_*_backup
+audit-results/*backup*/

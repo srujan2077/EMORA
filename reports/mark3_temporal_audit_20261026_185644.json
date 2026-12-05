@@ -1,0 +1,570 @@
+{
+  "description": "Read-only audit of existing Mark 3 temporal windows",
+  "inputs": {
+    "feature_directory": "data\\processed\\mark2\\features",
+    "window_directory": "data\\processed\\mark3_temporal"
+  },
+  "source": {
+    "train": {
+      "source_records": 5004,
+      "videos": 800,
+      "duplicate_segment_id_videos": [],
+      "duplicate_segment_number_videos": [],
+      "conflicting_label_segment_ids": []
+    },
+    "val": {
+      "source_records": 973,
+      "videos": 171,
+      "duplicate_segment_id_videos": [],
+      "duplicate_segment_number_videos": [],
+      "conflicting_label_segment_ids": []
+    },
+    "test": {
+      "source_records": 884,
+      "videos": 173,
+      "duplicate_segment_id_videos": [],
+      "duplicate_segment_number_videos": [],
+      "conflicting_label_segment_ids": []
+    },
+    "cross_split_video_overlap": {
+      "train_vs_val": [],
+      "train_vs_test": [],
+      "val_vs_test": []
+    }
+  },
+  "shard_errors": [],
+  "windows": {
+    "train": {
+      "window_count": 5004,
+      "affected_windows": 972,
+      "affected_window_percentage": 19.424460431654676,
+      "context_transitions": 19637,
+      "transitions_crossing_missing_numbers": 1383,
+      "gap_size_distribution_missing_segment_count": {
+        "1": 1017,
+        "2": 282,
+        "3": 56,
+        "4": 20,
+        "5": 8
+      },
+      "all_consecutive_number_differences": {
+        "1": 18254,
+        "2": 1017,
+        "3": 282,
+        "4": 56,
+        "5": 20,
+        "6": 8
+      },
+      "stored_gap_flag_count": 972,
+      "gap_examples": [
+        {
+          "window_index": 6,
+          "video_id": "-THoVjtIkeU",
+          "target_segment_id": "-THoVjtIkeU[6]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            6
+          ],
+          "missing_counts_between_observations": [
+            3
+          ]
+        },
+        {
+          "window_index": 8,
+          "video_id": "-UUCSKoHeMA",
+          "target_segment_id": "-UUCSKoHeMA[2]",
+          "context_segment_numbers": [
+            0,
+            2
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 45,
+          "video_id": "0PlQc98SccA",
+          "target_segment_id": "0PlQc98SccA[2]",
+          "context_segment_numbers": [
+            0,
+            2
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 48,
+          "video_id": "0cBmQ_ItVUc",
+          "target_segment_id": "0cBmQ_ItVUc[3]",
+          "context_segment_numbers": [
+            1,
+            3
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 49,
+          "video_id": "0cBmQ_ItVUc",
+          "target_segment_id": "0cBmQ_ItVUc[5]",
+          "context_segment_numbers": [
+            1,
+            3,
+            5
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 50,
+          "video_id": "0cBmQ_ItVUc",
+          "target_segment_id": "0cBmQ_ItVUc[6]",
+          "context_segment_numbers": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 51,
+          "video_id": "0cBmQ_ItVUc",
+          "target_segment_id": "0cBmQ_ItVUc[7]",
+          "context_segment_numbers": [
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 52,
+          "video_id": "0cBmQ_ItVUc",
+          "target_segment_id": "0cBmQ_ItVUc[9]",
+          "context_segment_numbers": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            9
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 55,
+          "video_id": "0vXaXWx7Rvo",
+          "target_segment_id": "0vXaXWx7Rvo[3]",
+          "context_segment_numbers": [
+            0,
+            1,
+            3
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 56,
+          "video_id": "0vXaXWx7Rvo",
+          "target_segment_id": "0vXaXWx7Rvo[5]",
+          "context_segment_numbers": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        }
+      ],
+      "label_mismatch_examples": [],
+      "invalid_counts": {}
+    },
+    "val": {
+      "window_count": 973,
+      "affected_windows": 198,
+      "affected_window_percentage": 20.349434737923946,
+      "context_transitions": 3561,
+      "transitions_crossing_missing_numbers": 279,
+      "gap_size_distribution_missing_segment_count": {
+        "1": 230,
+        "2": 40,
+        "3": 6,
+        "4": 2,
+        "6": 1
+      },
+      "all_consecutive_number_differences": {
+        "1": 3282,
+        "2": 230,
+        "3": 40,
+        "4": 6,
+        "5": 2,
+        "7": 1
+      },
+      "stored_gap_flag_count": 198,
+      "gap_examples": [
+        {
+          "window_index": 26,
+          "video_id": "11UtTaDYgII",
+          "target_segment_id": "11UtTaDYgII[2]",
+          "context_segment_numbers": [
+            0,
+            2
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 27,
+          "video_id": "11UtTaDYgII",
+          "target_segment_id": "11UtTaDYgII[3]",
+          "context_segment_numbers": [
+            0,
+            2,
+            3
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 28,
+          "video_id": "11UtTaDYgII",
+          "target_segment_id": "11UtTaDYgII[4]",
+          "context_segment_numbers": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 258,
+          "video_id": "33ueXDUn3mA",
+          "target_segment_id": "33ueXDUn3mA[5]",
+          "context_segment_numbers": [
+            1,
+            2,
+            5
+          ],
+          "missing_counts_between_observations": [
+            2
+          ]
+        },
+        {
+          "window_index": 266,
+          "video_id": "3n44IP3tCVE",
+          "target_segment_id": "3n44IP3tCVE[8]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 286,
+          "video_id": "4wdeBJ39Cuw",
+          "target_segment_id": "4wdeBJ39Cuw[4]",
+          "context_segment_numbers": [
+            0,
+            1,
+            4
+          ],
+          "missing_counts_between_observations": [
+            2
+          ]
+        },
+        {
+          "window_index": 290,
+          "video_id": "4wuug3-5cWo",
+          "target_segment_id": "4wuug3-5cWo[4]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 291,
+          "video_id": "4wuug3-5cWo",
+          "target_segment_id": "4wuug3-5cWo[5]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 292,
+          "video_id": "4wuug3-5cWo",
+          "target_segment_id": "4wuug3-5cWo[6]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 293,
+          "video_id": "4wuug3-5cWo",
+          "target_segment_id": "4wuug3-5cWo[7]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        }
+      ],
+      "label_mismatch_examples": [],
+      "invalid_counts": {}
+    },
+    "test": {
+      "window_count": 884,
+      "affected_windows": 187,
+      "affected_window_percentage": 21.153846153846153,
+      "context_transitions": 3060,
+      "transitions_crossing_missing_numbers": 243,
+      "gap_size_distribution_missing_segment_count": {
+        "1": 188,
+        "2": 25,
+        "3": 20,
+        "4": 10
+      },
+      "all_consecutive_number_differences": {
+        "1": 2817,
+        "2": 188,
+        "3": 25,
+        "4": 20,
+        "5": 10
+      },
+      "stored_gap_flag_count": 187,
+      "gap_examples": [
+        {
+          "window_index": 5,
+          "video_id": "-ZgjBOA1Yhw",
+          "target_segment_id": "-ZgjBOA1Yhw[4]",
+          "context_segment_numbers": [
+            1,
+            2,
+            4
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 6,
+          "video_id": "-ZgjBOA1Yhw",
+          "target_segment_id": "-ZgjBOA1Yhw[5]",
+          "context_segment_numbers": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 11,
+          "video_id": "0WIwQgH4lKg",
+          "target_segment_id": "0WIwQgH4lKg[5]",
+          "context_segment_numbers": [
+            2,
+            3,
+            5
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 13,
+          "video_id": "0uftSGdwo0Q",
+          "target_segment_id": "0uftSGdwo0Q[3]",
+          "context_segment_numbers": [
+            0,
+            3
+          ],
+          "missing_counts_between_observations": [
+            2
+          ]
+        },
+        {
+          "window_index": 55,
+          "video_id": "18JTkk8JbeU",
+          "target_segment_id": "18JTkk8JbeU[4]",
+          "context_segment_numbers": [
+            1,
+            2,
+            4
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 63,
+          "video_id": "1ESU5ONMMxs",
+          "target_segment_id": "1ESU5ONMMxs[8]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 64,
+          "video_id": "1ESU5ONMMxs",
+          "target_segment_id": "1ESU5ONMMxs[10]",
+          "context_segment_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 65,
+          "video_id": "1ESU5ONMMxs",
+          "target_segment_id": "1ESU5ONMMxs[11]",
+          "context_segment_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            11
+          ],
+          "missing_counts_between_observations": [
+            1,
+            1
+          ]
+        },
+        {
+          "window_index": 73,
+          "video_id": "2-4autDbHVQ",
+          "target_segment_id": "2-4autDbHVQ[7]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        },
+        {
+          "window_index": 74,
+          "video_id": "2-4autDbHVQ",
+          "target_segment_id": "2-4autDbHVQ[8]",
+          "context_segment_numbers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8
+          ],
+          "missing_counts_between_observations": [
+            1
+          ]
+        }
+      ],
+      "label_mismatch_examples": [],
+      "invalid_counts": {}
+    }
+  },
+  "checks": {
+    "source_shards_loaded": true,
+    "split_video_isolation": true,
+    "train_window_integrity": true,
+    "train_gap_flag_agreement": true,
+    "val_window_integrity": true,
+    "val_gap_flag_agreement": true,
+    "test_window_integrity": true,
+    "test_gap_flag_agreement": true
+  },
+  "all_checks_passed": true
+}

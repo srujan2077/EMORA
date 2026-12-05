@@ -1,0 +1,14 @@
+{
+  "protocol": "Mark 3 validation-only preflight",
+  "command": ".venv\\Scripts\\python.exe scripts\\evaluate_mark3_step3_final.py --device cpu",
+  "exit_code": 0,
+  "test_split_loaded": false,
+  "test_accessed": false,
+  "validation_windows": 973,
+  "historical_validation_fixed_0_5": {
+    "macro_f1": 0.4629447664,
+    "micro_f1": 0.5219874358,
+    "subset_accuracy": 0.2178828366
+  },
+  "note": "The evaluator prints validation preflight only; it does not write a new report in default mode."
+}

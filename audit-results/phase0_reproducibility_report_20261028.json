@@ -1,0 +1,466 @@
+{
+  "report_kind": "EMORA Mark 3 Phase 0 reproducible baseline",
+  "created_at": "2026-10-28",
+  "status": "completed_read_only",
+  "environment": {
+    "python": "3.12.10",
+    "python_executable": "C:\\SRUJAN\\multimodal_ai\\.venv\\Scripts\\python.exe",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3",
+    "scikit_learn": "1.9.1",
+    "cuda_available": true,
+    "cuda_runtime": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "checkpoint_audit": {
+    "all_five_located": true,
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "candidate": "split_at_gap",
+    "config": {
+      "input_dim": 768,
+      "hidden_dim": 256,
+      "num_heads": 8,
+      "num_layers": 2,
+      "num_emotions": 6,
+      "max_sequence_length": 8,
+      "dropout": 0.15
+    },
+    "members": [
+      {
+        "seed": 42,
+        "absolute_path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_42\\split_at_gap\\best.pt",
+        "relative_path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_42\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "0353b34d20ce191f73ad9519f3b6be48ab30b93c6568bbdc9909efd1f46eab35",
+        "candidate": "split_at_gap",
+        "checkpoint_seed": 42,
+        "epoch": 6,
+        "val_macro_f1_at_0_5": 0.43942699200977614,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true,
+        "loader_compatibility": "passed strict evaluator checks"
+      },
+      {
+        "seed": 123,
+        "absolute_path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_123\\split_at_gap\\best.pt",
+        "relative_path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_123\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "6c889a963de149d49e67432d5b29ead038a93f5435b0382f44af8b5cecc1c572",
+        "candidate": "split_at_gap",
+        "checkpoint_seed": 123,
+        "epoch": 10,
+        "val_macro_f1_at_0_5": 0.45494914005862414,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true,
+        "loader_compatibility": "passed strict evaluator checks"
+      },
+      {
+        "seed": 456,
+        "absolute_path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_456\\split_at_gap\\best.pt",
+        "relative_path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_456\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "6e8a224ffa38e80c26ebb10b2f0db7f30b7672ad21245b8c8cc98d1342bb4b49",
+        "candidate": "split_at_gap",
+        "checkpoint_seed": 456,
+        "epoch": 4,
+        "val_macro_f1_at_0_5": 0.45085320131606393,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true,
+        "loader_compatibility": "passed strict evaluator checks"
+      },
+      {
+        "seed": 789,
+        "absolute_path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_789\\split_at_gap\\best.pt",
+        "relative_path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_789\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "cca592daf2626581dd8d77bf021bb02f4f091de58eee48a8245688614d0256e9",
+        "candidate": "split_at_gap",
+        "checkpoint_seed": 789,
+        "epoch": 6,
+        "val_macro_f1_at_0_5": 0.4484963878578873,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true,
+        "loader_compatibility": "passed strict evaluator checks"
+      },
+      {
+        "seed": 2026,
+        "absolute_path": "C:\\SRUJAN\\multimodal_ai\\checkpoints\\mark3_step3\\multiseed_20261027\\seed_2026\\split_at_gap\\best.pt",
+        "relative_path": "checkpoints\\mark3_step3\\multiseed_20261027\\seed_2026\\split_at_gap\\best.pt",
+        "bytes": 10831611,
+        "sha256": "0a934a6a3f5728d055da5197d8184e94bf214033b55116a65e58a2272ab6d93b",
+        "candidate": "split_at_gap",
+        "checkpoint_seed": 2026,
+        "epoch": 3,
+        "val_macro_f1_at_0_5": 0.4616117876404883,
+        "config": {
+          "input_dim": 768,
+          "hidden_dim": 256,
+          "num_heads": 8,
+          "num_layers": 2,
+          "num_emotions": 6,
+          "max_sequence_length": 8,
+          "dropout": 0.15
+        },
+        "deterministic_algorithms": true,
+        "loader_compatibility": "passed strict evaluator checks"
+      }
+    ]
+  },
+  "data_audit": {
+    "data_dir": "C:\\SRUJAN\\multimodal_ai\\data\\processed\\mark3_temporal",
+    "preprocessing": "Precomputed Mark 2 text/audio/video embeddings (768-D); split_at_gap suffix transform during evaluation.",
+    "emotion_order": [
+      "happy",
+      "sad",
+      "anger",
+      "surprise",
+      "disgust",
+      "fear"
+    ],
+    "splits": {
+      "train": {
+        "windows": 5004,
+        "videos": 800,
+        "positive_counts": [
+          2580,
+          1470,
+          1437,
+          615,
+          1247,
+          412
+        ],
+        "frequencies": [
+          0.5155875086784363,
+          0.29376497864723206,
+          0.28717026114463806,
+          0.12290167808532715,
+          0.24920064210891724,
+          0.08233413100242615
+        ],
+        "windows_with_gaps": 972,
+        "invalid_modality_samples": 0,
+        "causal_valid_windows": 5004
+      },
+      "validation": {
+        "windows": 973,
+        "videos": 171,
+        "positive_counts": [
+          535,
+          236,
+          239,
+          114,
+          194,
+          99
+        ],
+        "frequencies": [
+          0.549845814704895,
+          0.24254882335662842,
+          0.24563206732273102,
+          0.11716341227293015,
+          0.19938334822654724,
+          0.10174717009067535
+        ],
+        "windows_with_gaps": 198,
+        "invalid_modality_samples": 0,
+        "causal_valid_windows": 973
+      },
+      "test": {
+        "windows": 884,
+        "videos": 173,
+        "positive_counts": [
+          498,
+          237,
+          231,
+          125,
+          210,
+          96
+        ],
+        "frequencies": [
+          0.5633484125137329,
+          0.2680995464324951,
+          0.26131221652030945,
+          0.1414027214050293,
+          0.2375565618276596,
+          0.1085972860455513
+        ],
+        "windows_with_gaps": 187,
+        "invalid_modality_samples": 0,
+        "causal_valid_windows": 884
+      }
+    },
+    "video_overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "max_context_length": 8,
+    "gap_policy": "Longest contiguous suffix ending at target; no renumbering or fabricated embeddings."
+  },
+  "evaluation": {
+    "implementation": "scripts/evaluate_mark3_step3_final.py",
+    "device": "cuda",
+    "threshold_policy": "Fixed 0.5 for test metrics; validation calibration occurs before test evaluation and does not tune on test.",
+    "test_used_for_selection_or_tuning": false,
+    "ensemble": "Arithmetic mean of five per-member sigmoid probabilities",
+    "reproduced_test_metrics": {
+      "macro_f1": 0.4810857488741122,
+      "micro_f1": 0.5346005346005346,
+      "subset_accuracy": 0.19796380090497737
+    },
+    "historical_test_metrics": {
+      "macro_f1": 0.4810857488741122,
+      "micro_f1": 0.5346005346005346,
+      "subset_accuracy": 0.19796380090497737
+    },
+    "deltas_vs_historical": {
+      "macro_f1": 0.0,
+      "micro_f1": 0.0,
+      "subset_accuracy": 0.0
+    },
+    "per_emotion": {
+      "happy": {
+        "precision": 0.7398373983739838,
+        "recall": 0.7309236947791165,
+        "f1": 0.7353535353535353,
+        "support": 498,
+        "historical_f1": 0.7353535353535353,
+        "f1_delta": 0.0
+      },
+      "sad": {
+        "precision": 0.4175824175824176,
+        "recall": 0.6413502109704642,
+        "f1": 0.5058236272878536,
+        "support": 237,
+        "historical_f1": 0.5058236272878536,
+        "f1_delta": 0.0
+      },
+      "anger": {
+        "precision": 0.4192546583850932,
+        "recall": 0.5844155844155844,
+        "f1": 0.488245931283906,
+        "support": 231,
+        "historical_f1": 0.488245931283906,
+        "f1_delta": 0.0
+      },
+      "surprise": {
+        "precision": 0.21839080459770116,
+        "recall": 0.456,
+        "f1": 0.29533678756476683,
+        "support": 125,
+        "historical_f1": 0.29533678756476683,
+        "f1_delta": 0.0
+      },
+      "disgust": {
+        "precision": 0.48639455782312924,
+        "recall": 0.680952380952381,
+        "f1": 0.5674603174603174,
+        "support": 210,
+        "historical_f1": 0.5674603174603174,
+        "f1_delta": 0.0
+      },
+      "fear": {
+        "precision": 0.20675105485232068,
+        "recall": 0.5104166666666666,
+        "f1": 0.29429429429429427,
+        "support": 96,
+        "historical_f1": 0.29429429429429427,
+        "f1_delta": 0.0
+      }
+    },
+    "multilabel_confusion": {
+      "happy": {
+        "true_negative": 258,
+        "false_positive": 128,
+        "false_negative": 134,
+        "true_positive": 364
+      },
+      "sad": {
+        "true_negative": 435,
+        "false_positive": 212,
+        "false_negative": 85,
+        "true_positive": 152
+      },
+      "anger": {
+        "true_negative": 466,
+        "false_positive": 187,
+        "false_negative": 96,
+        "true_positive": 135
+      },
+      "surprise": {
+        "true_negative": 555,
+        "false_positive": 204,
+        "false_negative": 68,
+        "true_positive": 57
+      },
+      "disgust": {
+        "true_negative": 523,
+        "false_positive": 151,
+        "false_negative": 67,
+        "true_positive": 143
+      },
+      "fear": {
+        "true_negative": 600,
+        "false_positive": 188,
+        "false_negative": 47,
+        "true_positive": 49
+      }
+    },
+    "member_results": "Unavailable from existing evaluator output; no separate per-member test metrics generated."
+  },
+  "historical_validation_references": {
+    "temporal_ablation": {
+      "full_context_calibrated_macro_f1": 0.46511355133803695,
+      "target_only_calibrated_macro_f1": 0.43902660040977515,
+      "source": "checkpoints/mark3_temporal/temporal_validation_ablation.json"
+    },
+    "not_reproduced_in_phase_0": true
+  },
+  "findings": [
+    {
+      "status": "VERIFIED",
+      "finding": "All five expected checkpoints exist, hash successfully, and pass strict loader checks."
+    },
+    {
+      "status": "VERIFIED",
+      "finding": "Locked test evaluation reproduced historical fixed-threshold metrics."
+    },
+    {
+      "status": "VERIFIED",
+      "finding": "Split video groups are disjoint; modality tensors are finite and 768-D."
+    },
+    {
+      "status": "VERIFIED",
+      "finding": "All windows respect causal ordering and target-final invariants."
+    },
+    {
+      "status": "UNAVAILABLE",
+      "finding": "Per-seed test metrics were not emitted by the existing evaluator."
+    },
+    {
+      "status": "UNAVAILABLE",
+      "finding": "Temporal ablation was retained as historical reference and not rerun."
+    }
+  ],
+  "next_experiments": [
+    {
+      "priority": 1,
+      "name": "Validation-only per-label threshold calibration",
+      "hypothesis": "Per-label thresholds improve macro-F1 for weak labels without changing weights.",
+      "one_variable": "Threshold policy only.",
+      "controls": "Same checkpoints, preprocessing, split_at_gap windows, and seeds.",
+      "metric": "Validation macro-F1 primary; per-label F1 secondary; one locked test run after approval.",
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        2026
+      ],
+      "cost": "Low.",
+      "acceptance": "Validation macro-F1 gain with no per-label F1 regression >0.02; rollback to fixed 0.5."
+    },
+    {
+      "priority": 2,
+      "name": "Class-imbalance loss ablation",
+      "hypothesis": "Alternative weighting or focal loss improves weak-label discrimination.",
+      "one_variable": "Loss formulation only.",
+      "controls": "Same architecture, data, optimizer, budget, and threshold procedure.",
+      "metric": "Validation macro-F1 plus Sad/Anger/Surprise/Fear F1.",
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        2026
+      ],
+      "cost": "High.",
+      "acceptance": "Predeclared consistent gain across seeds; preserve old checkpoints for rollback."
+    },
+    {
+      "priority": 3,
+      "name": "Temporal context and aggregation ablation",
+      "hypothesis": "A controlled context policy improves minority-emotion F1.",
+      "one_variable": "One temporal policy or aggregation strategy.",
+      "controls": "Same features, architecture, training budget, and seeds.",
+      "metric": "Validation macro-F1 and context-length slices.",
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        2026
+      ],
+      "cost": "Medium-high.",
+      "acceptance": "Gain exceeds seed variability."
+    },
+    {
+      "priority": 4,
+      "name": "Scientifically valid modality robustness study",
+      "hypothesis": "A trained modality-specific or explicitly masked model identifies modality-driven errors.",
+      "one_variable": "Declared modality training/masking condition.",
+      "controls": "No fabricated production claims; aligned inputs and held-out validation.",
+      "metric": "Validation macro-F1 and per-label performance.",
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        2026
+      ],
+      "cost": "High.",
+      "acceptance": "Only report conclusions supported by held-out results."
+    }
+  ],
+  "source_artifacts": [
+    "docs/mark3_step3_controlled_experiment_protocol.md",
+    "docs/mark3_inference.md",
+    "reports/mark3_step3_final_20261027_151500.json",
+    "checkpoints/mark3_step3/multiseed_20261027/aggregate_report.json",
+    "checkpoints/mark3_temporal/temporal_validation_ablation.json",
+    "scripts/evaluate_mark3_step3_final.py",
+    "scripts/train_mark3_step3_controlled.py"
+  ],
+  "limitations": [
+    "Verifies local artifacts/environment only.",
+    "Does not prove the running API uses these checkpoint hashes.",
+    "No retraining or production code changes were performed."
+  ]
+}

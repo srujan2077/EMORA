@@ -1,0 +1,189 @@
+{
+  "recommendation": "Retain fixed 0.5 as the provisional policy. The complete-validation per-emotion policy is descriptive, and the grouped held-out threshold assessment is genuinely out of fold but remains noisy enough that it should not replace 0.5 without a separately approved decision.",
+  "policies": {
+    "A_fixed_0_5": {
+      "thresholds": {
+        "happy": 0.5,
+        "sad": 0.5,
+        "anger": 0.5,
+        "surprise": 0.5,
+        "disgust": 0.5,
+        "fear": 0.5
+      },
+      "macro_f1": 0.4629447664067934,
+      "micro_f1": 0.5219874357509994,
+      "subset_accuracy": 0.21788283658787255,
+      "per_emotion": {
+        "happy": {
+          "f1": 0.7233238904627006,
+          "positive_count": 535,
+          "prevalence": 0.5498458376156218,
+          "predicted_positive_count": 524,
+          "predicted_prevalence": 0.538540596094553
+        },
+        "sad": {
+          "f1": 0.46273291925465837,
+          "positive_count": 236,
+          "prevalence": 0.24254881808838644,
+          "predicted_positive_count": 408,
+          "predicted_prevalence": 0.4193216855087359
+        },
+        "anger": {
+          "f1": 0.5244299674267101,
+          "positive_count": 239,
+          "prevalence": 0.24563206577595068,
+          "predicted_positive_count": 375,
+          "predicted_prevalence": 0.3854059609455293
+        },
+        "surprise": {
+          "f1": 0.29651162790697677,
+          "positive_count": 114,
+          "prevalence": 0.1171634121274409,
+          "predicted_positive_count": 230,
+          "predicted_prevalence": 0.23638232271325796
+        },
+        "disgust": {
+          "f1": 0.5051334702258727,
+          "positive_count": 194,
+          "prevalence": 0.19938335046248715,
+          "predicted_positive_count": 293,
+          "predicted_prevalence": 0.3011305241521069
+        },
+        "fear": {
+          "f1": 0.2655367231638418,
+          "positive_count": 99,
+          "prevalence": 0.10174717368961973,
+          "predicted_positive_count": 255,
+          "predicted_prevalence": 0.2620760534429599
+        }
+      },
+      "windows": 973
+    },
+    "B_complete_validation_per_emotion": {
+      "thresholds": {
+        "happy": 0.31999996304512024,
+        "sad": 0.4299999475479126,
+        "anger": 0.4299999475479126,
+        "surprise": 0.40999993681907654,
+        "disgust": 0.5199999213218689,
+        "fear": 0.4299999475479126
+      },
+      "metrics": {
+        "thresholds": {
+          "happy": 0.31999996304512024,
+          "sad": 0.4299999475479126,
+          "anger": 0.4299999475479126,
+          "surprise": 0.40999993681907654,
+          "disgust": 0.5199999213218689,
+          "fear": 0.4299999475479126
+        },
+        "macro_f1": 0.4767119593256997,
+        "micro_f1": 0.5332671300893744,
+        "subset_accuracy": 0.1736896197327852,
+        "per_emotion": {
+          "happy": {
+            "f1": 0.7420382165605095,
+            "positive_count": 535,
+            "prevalence": 0.5498458376156218,
+            "predicted_positive_count": 721,
+            "predicted_prevalence": 0.7410071942446043
+          },
+          "sad": {
+            "f1": 0.46567967698519513,
+            "positive_count": 236,
+            "prevalence": 0.24254881808838644,
+            "predicted_positive_count": 507,
+            "predicted_prevalence": 0.5210688591983555
+          },
+          "anger": {
+            "f1": 0.5333333333333333,
+            "positive_count": 239,
+            "prevalence": 0.24563206577595068,
+            "predicted_positive_count": 436,
+            "predicted_prevalence": 0.44809866392600206
+          },
+          "surprise": {
+            "f1": 0.31556503198294245,
+            "positive_count": 114,
+            "prevalence": 0.1171634121274409,
+            "predicted_positive_count": 355,
+            "predicted_prevalence": 0.3648509763617677
+          },
+          "disgust": {
+            "f1": 0.5138004246284501,
+            "positive_count": 194,
+            "prevalence": 0.19938335046248715,
+            "predicted_positive_count": 277,
+            "predicted_prevalence": 0.2846865364850976
+          },
+          "fear": {
+            "f1": 0.2898550724637681,
+            "positive_count": 99,
+            "prevalence": 0.10174717368961973,
+            "predicted_positive_count": 315,
+            "predicted_prevalence": 0.3237410071942446
+          }
+        },
+        "windows": 973
+      }
+    },
+    "C_grouped_held_out_thresholds": {
+      "thresholds": "per-held-out-fold thresholds applied row-wise",
+      "macro_f1": 0.4513734266414693,
+      "micro_f1": 0.5167944988098386,
+      "subset_accuracy": 0.19013360739979446,
+      "per_emotion": {
+        "happy": {
+          "f1": 0.7300252312867956,
+          "positive_count": 535,
+          "prevalence": 0.5498458376156218,
+          "predicted_positive_count": 654,
+          "predicted_prevalence": 0.6721479958890031
+        },
+        "sad": {
+          "f1": 0.4431818181818182,
+          "positive_count": 236,
+          "prevalence": 0.24254881808838644,
+          "predicted_positive_count": 468,
+          "predicted_prevalence": 0.48098663926002055
+        },
+        "anger": {
+          "f1": 0.5134328358208955,
+          "positive_count": 239,
+          "prevalence": 0.24563206577595068,
+          "predicted_positive_count": 431,
+          "predicted_prevalence": 0.44295991778006166
+        },
+        "surprise": {
+          "f1": 0.26112759643916916,
+          "positive_count": 114,
+          "prevalence": 0.1171634121274409,
+          "predicted_positive_count": 223,
+          "predicted_prevalence": 0.22918807810894143
+        },
+        "disgust": {
+          "f1": 0.4789915966386555,
+          "positive_count": 194,
+          "prevalence": 0.19938335046248715,
+          "predicted_positive_count": 282,
+          "predicted_prevalence": 0.289825282631038
+        },
+        "fear": {
+          "f1": 0.2814814814814815,
+          "positive_count": 99,
+          "prevalence": 0.10174717368961973,
+          "predicted_positive_count": 306,
+          "predicted_prevalence": 0.31449126413155193
+        }
+      },
+      "windows": 973
+    }
+  },
+  "reasoning": [
+    "Policy B is fit and evaluated on the same validation windows.",
+    "Policy C is out of fold but has threshold-estimation variance across videos and uses a finer grid than the historical diagnostic.",
+    "No policy was selected using the locked test split.",
+    "The simple 0.5 policy is the least sensitive provisional choice under uncertainty."
+  ],
+  "test_evaluation_approval_required": true
+}

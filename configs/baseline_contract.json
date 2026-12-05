@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "protocol": "Frozen Mark 3 validation reproduction (validation-only)",
+  "scope_note": "This contract covers the 973-window validation split only. It does not authorise, and the harness never performs, any test-split read.",
+  "reference": {
+    "description": "Validation metrics of the frozen five-model split_at_gap ensemble at fixed 0.5 thresholds, read from the local MLflow store, not re-estimated.",
+    "number_kind": "measured (recorded MLflow run; reproduced by the harness, never invented)",
+    "mlflow_run_id": "a4e76034035844d2b0d0cb89458b94b2",
+    "mlflow_experiment": "EMORA-Mark3-Validation",
+    "mlflow_experiment_id": "3",
+    "mlflow_status": "FINISHED",
+    "git_commit": "90c03eb",
+    "candidate": "split_at_gap",
+    "ensemble_seeds": [42, 123, 456, 789, 2026],
+    "threshold_policy": "fixed_0.5",
+    "split": "validation",
+    "validation_windows": 973,
+    "evaluation_condition": "Arithmetic mean of five checkpoint sigmoid probabilities; fixed 0.5 per-emotion thresholds; 973 validation windows; evaluator scripts/evaluate_mark3_step3_final.py."
+    ,
+    "metrics": {
+      "macro_f1": 0.4629447664,
+      "micro_f1": 0.5219874358,
+      "subset_accuracy": 0.2178828366
+    },
+    "comparison_rule": "A metric passes when abs(measured - reference) <= tolerance. Comparison is only valid within this evaluation condition (same split, same windows, same ensemble, same threshold policy, same metric definitions)."
+  },
+  "tolerance": {
+    "default_profile": "same_hardware",
+    "profiles": {
+      "same_hardware": 1e-4,
+      "shared_hardware_ci": 1e-3
+    },
+    "reasons": {
+      "same_hardware": "1e-4: used on a like-for-like machine (RTX 4050 Laptop, torch 2.14.0+cu130, identical checkpoint bytes as verified by SHA-256). Kernel selection and float32 reduction order are expected to be stable there, so 1e-4 admits only last-bit reduction noise and any larger drift is a real behavioural change.",
+      "shared_hardware_ci": "1e-3: used off the reference machine (different GPU, driver, or CPU-only CI). cuBLAS/cuDNN heuristics and float32 reduction order differ across hardware, so 1e-4 would turn hardware differences into false failures, while 1e-3 still catches any change that moves predictions: the headline metrics are of order 1e-1 and a genuine model/ensemble/threshold change moves them by >=1e-3."
+    },
+    "rule": "Tolerance is never widened to make a run pass. A failing run is reported as a finding; the only way to change the bound is an explicit contract edit with a new reason.",
+    "override_note": "A manual --tolerance override requires --tolerance-reason and is recorded in the JSON report as tolerance_profile=manual_override."
+  },
+  "sealed": {
+    "env_var": "EMORA_ALLOW_TEST_SPLIT",
+    "note": "The harness refuses to open the protected test split or the tracked test-evaluation report. The test video-ID-set anchor b376f40c8579dbebec13f8509004bc2eb2ef2dd6daa49e5614d1870044ed5593 comes from audit-results/baseline_pin/mark3_baseline_pin.json."
+  }
+}

@@ -1,0 +1,45 @@
+schema: '2.0'
+stages:
+  mark3_validation_preflight:
+    cmd: python -m emora.eval.baseline --no-mlflow --output 
+      reports/repro/mark3_baseline_repro.json
+    deps:
+    - path: audit-results/baseline_pin/mark3_baseline_pin.json
+      hash: md5
+      md5: 278a9ac9ccb7a42c9b31d4546da7fc43
+      size: 29335
+    - path: checkpoints/mark3_step3/multiseed_20261027
+      hash: md5
+      md5: d751713988987e9331980363e24189ce.dir
+      size: 0
+      nfiles: 0
+    - path: configs/baseline_contract.json
+      hash: md5
+      md5: 4a1ed894287d48c806734b9b895e1b6f
+      size: 3051
+    - path: data/processed/mark3_temporal/val_windows.pt
+      hash: md5
+      md5: 9c0c1a7a571085506040f4bd2042b6cc
+      size: 42969785
+    - path: emora
+      hash: md5
+      md5: b5a58662dfb2084a1b5a9445556304ee.dir
+      size: 30389
+      nfiles: 7
+    - path: scripts/evaluate_mark3_step3_final.py
+      hash: md5
+      md5: 8c2c97d07ab8de30b4653b86d618f35d
+      size: 15304
+    - path: scripts/train_mark3_step3_controlled.py
+      hash: md5
+      md5: 54d875308486a49cc68e76c9886a9c92
+      size: 16033
+    - path: src/models/temporal_fusion_mark3.py
+      hash: md5
+      md5: 83559afa051b265f9f1a99b1560c009a
+      size: 8247
+    outs:
+    - path: reports/repro/mark3_baseline_repro.json
+      hash: md5
+      md5: 6d0f0da832dfba4a988a0ae36ff3727c
+      size: 10618

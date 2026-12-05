@@ -1,0 +1,21 @@
+{
+  "timestamp_local": "2026-10-29",
+  "git_commit": "90c03ebf108ff0fdf44e85962ca5ba29f99234b8",
+  "python_executable": "C:\\SRUJAN\\multimodal_ai\\.venv\\Scripts\\python.exe",
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3",
+    "fastapi": "0.141.1",
+    "transformers": "5.17.0"
+  },
+  "checkpoint_sha256": {
+    "seed_42\\split_at_gap\\best.pt": "0353B34D20CE191F73AD9519F3B6BE48AB30B93C6568BBDC9909EFD1F46EAB35",
+    "seed_123\\split_at_gap\\best.pt": "6C889A963DE149D49E67432D5B29EAD038A93F5435B0382F44AF8B5CECC1C572",
+    "seed_456\\split_at_gap\\best.pt": "6E8A224FFA38E80C26EBB10B2F0DB7F30B7672AD21245B8C8CC98D1342BB4B49",
+    "seed_789\\split_at_gap\\best.pt": "CCA592DAF2626581DD8D77BF021BB02F4F091DE58EEE48A8245688614D0256E9",
+    "seed_2026\\split_at_gap\\best.pt": "0A934A6A3F5728D055DA5197D8184E94BF214033B55116A65E58A2272AB6D93B"
+  },
+  "locked_test_split_accessed": false,
+  "backup_directory": "audit-results\\mark3_review_readiness_backup_20261029_203023",
+  "pre_existing_worktree_changes_preserved": true
+}

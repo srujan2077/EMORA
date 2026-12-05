@@ -1,0 +1,28 @@
+# Mark 3 validation preflight.
+#
+# The stage runs the validation-only reproduction harness (emora.eval.baseline),
+# which verifies the five pinned checkpoints and the validation split against
+# audit-results/baseline_pin/mark3_baseline_pin.json, then re-derives macro F1,
+# micro F1 and subset accuracy at the frozen 0.5 thresholds. It never opens the
+# sealed test split.
+#
+# `outs` previously did not exist, so DVC had no record that the stage produced
+# anything: `dvc status` reported the stage as changed on every invocation and
+# could never settle. The harness JSON report is now the stage output.
+#
+# NO REMOTE IS CONFIGURED for this repository. `dvc push` / `dvc pull` cannot be
+# exercised, so versioning is local-only. See docs/reproducibility.md.
+stages:
+  mark3_validation_preflight:
+    cmd: python -m emora.eval.baseline --no-mlflow --output reports/repro/mark3_baseline_repro.json
+    deps:
+      - emora
+      - configs/baseline_contract.json
+      - audit-results/baseline_pin/mark3_baseline_pin.json
+      - scripts/evaluate_mark3_step3_final.py
+      - scripts/train_mark3_step3_controlled.py
+      - src/models/temporal_fusion_mark3.py
+      - data/processed/mark3_temporal/val_windows.pt
+      - checkpoints/mark3_step3/multiseed_20261027
+    outs:
+      - reports/repro/mark3_baseline_repro.json

@@ -1,0 +1,17 @@
+pytest==9.2.0
+fastapi==0.141.1
+httpx==0.28.1
+pydantic==2.13.5
+numpy==2.5.3
+scikit-learn==1.8.0
+torch==2.14.0
+pyyaml==6.0.3
+python-multipart==0.0.20
+mlflow==3.16.1
+mmsdk @ git+https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK.git@4f2eadcd7e7b9e20e83b868cdad385b41830285c
+transformers==5.17.0
+opencv-python-headless==5.0.0.93
+tiktoken==0.14.0
+sentencepiece==0.2.2
+protobuf==6.33.6
+torchvision==0.29.0
